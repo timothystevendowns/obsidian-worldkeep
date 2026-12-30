@@ -1,8 +1,8 @@
 {
   "id": "worldkeep",
   "name": "Worldkeep",
-  "version": "0.1.0",
-  "minAppVersion": "1.5.0",
+  "version": "1.0.0",
+  "minAppVersion": "1.7.2",
   "description": "Turn your world as a globe and scroll through its history on a timeline.",
   "author": "Timothy Downs",
   "fundingUrl": "https://ko-fi.com/timothydowns",

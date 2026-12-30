@@ -1,6 +1,9 @@
 /* Gives Worldkeep's timeline, globe, graphs and maps the look of the site they are on: the colours and fonts that its publish.css, or its theme, really gives to text, headings, links and the page. */
 (function(){'use strict';
 if(!window.siteInfo)return;
+// The names in the charts link to pages of this site, wherever it is.
+const site=window.siteInfo,base=location.origin+(site.customurl?'/':'/'+(site.slug||'')+'/'),lead=e=>{const a=e.target.closest&&e.target.closest('.wb-chart a[data-href]');if(a)a.href=base+encodeURI(a.dataset.href).replace(/%20/g,'+').replace(/[?#&]/g,encodeURIComponent)};
+for(const k of['pointerover','focusin','click'])document.addEventListener(k,lead,true);
 const sheet=document.createElement('style');sheet.id='wb-look';let was='',timer=0;
 const pen=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
 const rgba=c=>{pen.clearRect(0,0,1,1);pen.fillStyle='#000';pen.fillStyle=c;pen.fillRect(0,0,1,1);const d=pen.getImageData(0,0,1,1).data;return[d[0],d[1],d[2],d[3]/255]};

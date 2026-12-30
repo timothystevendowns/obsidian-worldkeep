@@ -6,8 +6,6 @@ import { Item, Session, Stats, longName, sessionFile, total } from './sessions';
 
 /** The note that the charts are in, wherever it is. Only a new one gets a name from here. */
 export const chartNote = (index: Index): string | undefined => index.holding('<div class="wb-chart"');
-/** The published copy of the vault, which names in the charts link to. */
-export const SITE = 'https://nimria-world.com/';
 export const CHARTS = { character: 'XP per Character', year: 'XP per Character by Year', session: 'XP per Session', campaign: 'Sessions per Campaign', sessionsPerYear: 'Sessions per Year', monsters: 'Monsters Defeated', toughest: 'Toughest Monsters by XP' } as const;
 export type Chart = keyof typeof CHARTS;
 /** Whether there is a note at a path. */
@@ -18,8 +16,8 @@ export const thereIn = (index: Index, known = (p: string) => index.has(p)): Ther
 
 /** Each year keeps its colour as more are added. */
 const YEARS = ['#3f7ff5', '#d3a4ff', '#4fdc86', '#ec52bd', '#86e6e6', '#f0605a', '#ffd84f', '#3aa9a0', '#ff9f4a'], colour = (y: number): string => YEARS[((y - 2020) % YEARS.length + YEARS.length) % YEARS.length]!;
-/** Obsidian Publish's address for a note: its path with + for spaces. */
-export const address = (path: string): string => SITE + encodeURIComponent(path.normalize('NFC')).replace(/%2F/g, '/').replace(/%20/g, '+');
+/** Obsidian Publish's address for a note on whatever site it is: its path with + for spaces. A site that isn't at the top of its address is seen to by look.js. */
+export const address = (path: string): string => '/' + encodeURIComponent(path.normalize('NFC')).replace(/%2F/g, '/').replace(/%20/g, '+');
 const number = (n: number): string => n.toLocaleString('en-US');
 /** To one place. Halfway goes to the even one, as in the charts already there. */
 const percent = (d: number): string => `${Number.isInteger(d - 0.25) ? `${Math.floor(d)}.2` : d.toFixed(1)}%`;

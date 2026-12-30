@@ -29,7 +29,7 @@ export async function getReady(app: App, world: World): Promise<{ changed: strin
   const state = await world.state(), { index, line, setup } = state, changes: Change[] = [];
   const add = async (path: string, make: (old: string) => string | undefined | Promise<string | undefined>) => { const before = await current(app, path), after = await make(before ?? ''); if (after != null && after !== before) changes.push({ path, before, after }); };
   if (line) await add(lineNote(index) + '.md', () => timelinePage(index, line.page, true));
-  if (state.on.world) { const whole = await packable(state), still = await picture(app, whole), note = worldNote(index, setup); await add(note + '.md', old => globePage(note, old, whole, still)); }
+  if (state.on.world) { const whole = await packable(state), still = await picture(app, whole), note = worldNote(index, setup); await add(note + '.md', old => globePage(old, whole, still)); }
   if (state.on.world) changes.push(...await maps(app, world, state));
   if (state.on.statistics) { const chart = drawn(index, totals(played(index)), thereIn(index), true)!; await add(chart.path + '.md', () => chart.text); }
   const list = state.on.places && listPage(index); if (list) changes.push(list.change);
@@ -99,7 +99,7 @@ export function follow(app: App, world: World): () => void {
     if (text === last || alike(had.globe, whole)) { last = text; return; }
     const still = had.still && sameStill(had.globe, whole) ? had.still : await picture(app, whole), js = await current(app, 'publish.js');
     // What draws it on the site goes along, as an older one may not know all that is in it.
-    await apply(app, [{ path: note + '.md', before, after: globePage(note, before, whole, still) }, ...(js?.includes('// BEGIN WORLDKEEP GLOBE') ? [{ path: 'publish.js', before: js, after: scripts(js, state) }] : [])], ''); last = text;
+    await apply(app, [{ path: note + '.md', before, after: globePage(before, whole, still) }, ...(js?.includes('// BEGIN WORLDKEEP GLOBE') ? [{ path: 'publish.js', before: js, after: scripts(js, state) }] : [])], ''); last = text;
   };
   // Once the website has been made ready with them, the maps of places and the list of them are kept up too.
   const inner = async () => {

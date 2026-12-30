@@ -38,6 +38,6 @@ await trial(async ({ js, until, wait, shot, check, vault, more }) => {
     }
   await js(`document.getElementById('site').remove();[...document.querySelectorAll('.notice button')].find(b=>b.textContent==='Undo').click();1`); await wait(2);
   check('and it can be undone', files.every((p, i) => read(p) === before[i]));
-  const day = await js(`(async()=>{const f=app.vault.getMarkdownFiles().find(f=>/^Time Line\\/The Serahic Ages\\/1354-01-/.test(f.path));await app.vault.process(f,t=>t.replace(/^(#+ Events[^\\n]*\\n+)/m,'$1A trial line about [[Darth]].\\n\\n'));return f.path})()`); await wait(34);
+  const day = await js(`(async()=>{const f=app.vault.getMarkdownFiles().find(f=>/^Time Line\\/The Serahic Ages\\/1354-01-/.test(f.path));await app.vault.process(f,t=>t.replace(/^(#+ Events[^\\n]*\\n+)/m,'$1A trial line about [[Darth]].\\n\\n'));return f.path})()`); for (let i = 0; i < 75 && !JSON.stringify(data(read(LINE), 'timeline')).includes('A trial line about'); i++) await wait(1);
   check(`the page follows a change in ${day}`, JSON.stringify(data(read(LINE), 'timeline')).includes('A trial line about') );
 });

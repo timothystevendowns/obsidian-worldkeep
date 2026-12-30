@@ -60,9 +60,11 @@ Don't need all of it? Turn off what you don't use in the settings. Your notes st
 
 Worldkeep isn't in Obsidian's list of community plugins yet, so for now it goes in by hand:
 
-1. Get `main.js`, `manifest.json` and `styles.css`.
-2. In your vault, open the hidden folder `.obsidian`, then `plugins`, and make a folder called `worldkeep`. Put the three files in it.
-3. Restart Obsidian. Go to **Settings → Community plugins** and turn on Worldkeep.
+1. [Download Worldkeep](https://github.com/timothystevendowns/obsidian-worldkeep/releases/latest/download/worldkeep.zip) and unzip it. You get a folder called `worldkeep`.
+2. In Obsidian, go to **Settings → Community plugins**. Turn community plugins on if they're off, then click the little folder next to **Installed plugins**. Move the `worldkeep` folder in there.
+3. Restart Obsidian, go back to **Community plugins** and turn on Worldkeep.
+
+To update it later, do the same again and replace the folder's three files.
 
 Worldkeep is used on a Mac with a recent version of Obsidian. It hasn't been tried much on Windows, Linux or phones yet.
 
