@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Worldkeep's globe and timeline inside Obsidian",
+  "license": "MIT",
   "scripts": {
     "pull": "node scripts/pull.mjs",
     "check": "tsc --noEmit",

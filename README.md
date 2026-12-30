@@ -77,3 +77,5 @@ There is no AI inside Worldkeep. But you can connect your own, such as Claude or
 [Tell me what happened](https://github.com/timothystevendowns/obsidian-worldkeep/issues), with what you did and what you expected.
 
 Want to look under the bonnet? See [the notes for developers](DEVELOPMENT.md). Whose work is in Worldkeep besides mine is in [the credits](CREDITS.md).
+
+Worldkeep is free to use, change and share, under the [MIT licence](LICENSE).
