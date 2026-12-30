@@ -43,6 +43,11 @@ Don't need all of it? Turn off what you don't use in the settings. Your notes st
 </p>
 
 <p align="center">
+  <img src="pictures/character.png" alt="Editing a character in Worldkeep: a portrait, a description, and their species, religion, birthday, factions and places." width="720">
+  <br><em>Every character has a page of their own, and you only fill in what you need.</em>
+</p>
+
+<p align="center">
   <img src="pictures/statistics.png" alt="A bar chart in Worldkeep of the XP each character earned, coloured by year." width="720">
   <br><em>The XP everyone has earned, year by year.</em>
 </p>
