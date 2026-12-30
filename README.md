@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="logo/white.png">
-    <img src="logo/black.png" alt="The Worldkeep logo: a castle growing out of a globe" width="200">
-  </picture>
+  <img src="logo/colour.png" alt="The Worldkeep logo: a castle growing out of a globe" width="180">
 </p>
 
 ## Worldkeep
