@@ -38,10 +38,10 @@ const FORMS: Record<string, string> = { Fly: 'Flying', Swim: 'Swimming', Climb: 
 /** Names of spells, traits and armor that hold one of the words but don't mean it. */
 const NAMES = ['Hide Armor', 'Legendary Resistance', 'Magic Resistance', 'Speak with Dead', 'Toll the Dead', 'Animate Dead', 'Vitriolic Sphere', 'Flaming Sphere', 'Resilient Sphere', 'Freezing Sphere', 'Watery Sphere', 'Cone of Cold', 'Ooze Cube'];
 const longest = (l: string[]): string => l.sort((a, b) => b.length - a.length).join('|');
-const FIND = new RegExp(`(?<![\\p{L}\\p{N}_])(?:${longest(NAMES)}|(?:[Ff]ly|[Ss]wim|[Cc]limb|[Bb]urrow)(?= \\d)|Attack(?= action)|hover(?=\\))|reach(?= \\d)|${longest([...WORDS.keys()].filter(w => w !== 'Attack'))})(?![\\p{L}\\p{N}_])`, 'gu');
+const FIND = new RegExp(`(^|[^\\p{L}\\p{N}_])(${longest(NAMES)}|(?:[Ff]ly|[Ss]wim|[Cc]limb|[Bb]urrow)(?= \\d)|Attack(?= action)|hover(?=\\))|reach(?= \\d)|${longest([...WORDS.keys()].filter(w => w !== 'Attack'))})(?![\\p{L}\\p{N}_])`, 'gu');
 const rule = (word: string, shown: string): string => WORDS.has(word) ? `<a href="${PAGE}${WORDS.get(word)}" target="_blank">${shown}</a>` : shown;
 /** A line of a stat block, already safe to put in a page, with each of the words linked the first time it comes up. */
-function ruled(s: string): string { const seen = new Set<string>(); return s.replace(FIND, shown => { const w = FORMS[shown] ?? shown; if (!WORDS.has(w) || seen.has(w)) return shown; seen.add(w); return rule(w, shown); }); }
+function ruled(s: string): string { const seen = new Set<string>(); return s.replace(FIND, (all, before: string, shown: string) => { const w = FORMS[shown] ?? shown; if (!WORDS.has(w) || seen.has(w)) return all; seen.add(w); return before + rule(w, shown); }); }
 
 // Writing
 

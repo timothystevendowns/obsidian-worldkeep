@@ -1,6 +1,6 @@
 // The world as a globe: the places pinned on it, what happened there, and everyone's way through it.
 import { Told, WorldDate, calendars, numberOf, toldCalendars } from './calendar';
-import { Index, Problem, body, escape, last, order, plain, property, untagged } from './index';
+import { Index, body, escape, last, order, plain, property, untagged } from './index';
 import { WEB } from './assets';
 import { innerOf } from './atlas';
 import { membersOf } from './belong';

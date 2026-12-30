@@ -9,7 +9,8 @@ const get=(file,kind)=>{let p=had.get(file);if(!p){p=(async()=>{const r=await fe
 async function put(el,file,kind){try{if(!file)throw new Error('No such map');const D=JSON.parse(await get(file,kind));el.textContent='';
   if(kind==='globe')window.WorldkeepGlobe(el,D,{picture:i=>at(D.pictures[i]),href:p=>base+plus(p),open});else window.WorldkeepTimeline(el,D,{href:p=>base+plus(p),open})}
   catch(e){console.warn('Worldkeep',e);el.textContent=kind==='globe'?'This map isn’t on the website yet.':'The calendar isn’t on the website yet.'}}
-const box=kind=>{const el=document.createElement('div');el.className='wb-'+kind;el.style.margin='1em 0';return el};
+if('adoptedStyleSheets' in document){const s=new CSSStyleSheet();s.replaceSync('.wb-placed{margin:1em 0}');document.adoptedStyleSheets=[...document.adoptedStyleSheets,s]}
+const box=kind=>{const el=document.createElement('div');el.className='wb-'+kind+' wb-placed';return el};
 const said=t=>(t.split('\n').map(l=>l.trim()).find(Boolean)||'').replace(/^!?\[\[|\]\]$/g,'').split('|')[0].replace(/\.md$/,'').trim().normalize('NFC').toLowerCase();
 const name=f=>f.replace(/^.*\//,'').replace(/\.md$/,'');
 function look(){

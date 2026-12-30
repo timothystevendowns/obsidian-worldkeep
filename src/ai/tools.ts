@@ -1,7 +1,7 @@
 // What an AI can do with a world. Whatever is made goes through the same rules as the plugin's own cards, so it is laid out the same way.
 import * as Beasts from '../world/beasts';
 import { newRecord, noteOf, challenge } from '../world/records';
-import { ORBITS, SHAPE, WIDTH, folderOf, hall, innerOf, mapsFor, outside, pathFor, root } from '../world/atlas';
+import { ORBITS, SHAPE, WIDTH, folderOf, hall, innerOf, mapsFor, pathFor, root } from '../world/atlas';
 import { WorldDate, calendars, valid } from '../world/calendar';
 import * as Campaigns from '../world/campaigns';
 import * as Characters from '../world/characters';

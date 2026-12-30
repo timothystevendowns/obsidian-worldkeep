@@ -49,7 +49,7 @@ export function money(gp: number): string {
   const cp = Math.round(gp * 100), g = Math.trunc(cp / 100), s = Math.trunc(cp % 100 / 10), c = cp % 10; return [g && `${g.toLocaleString('en')} gp`, s && `${s} sp`, c && `${c} cp`].filter(Boolean).join(' ') || '0 cp';
 }
 /** Reads a price. Thousands may be set apart by a comma, or by a space as the Mac app did. */
-export const priceOf = (s: string): number => [...s.replace(/,|(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '').matchAll(/(\d+(?:\.\d+)?)\s*(gp|sp|cp|pp)/g)].reduce((n, m) => n + (m[2] === 'pp' ? +m[1]! * 10 : m[2] === 'sp' ? +m[1]! / 10 : m[2] === 'cp' ? +m[1]! / 100 : +m[1]!), 0);
+export const priceOf = (s: string): number => [...s.replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1').replace(/,/g, '').matchAll(/(\d+(?:\.\d+)?)\s*(gp|sp|cp|pp)/g)].reduce((n, m) => n + (m[2] === 'pp' ? +m[1]! * 10 : m[2] === 'sp' ? +m[1]! / 10 : m[2] === 'cp' ? +m[1]! / 100 : +m[1]!), 0);
 
 // Rolling
 

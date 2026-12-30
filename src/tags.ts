@@ -3,7 +3,7 @@ import { App, FuzzySuggestModal, MarkdownRenderChild, MarkdownView, Plugin, TAbs
 import { Kind, Live } from './live';
 import type { World } from './world';
 import { inners } from './world/atlas';
-import { last } from './world/index';
+
 import { LINE_TAG, MAP_TAG, asked, mapNamed, renamed, shows } from './world/tags';
 
 const bare = (p: string) => p.replace(/\.md$/, '').normalize('NFC');

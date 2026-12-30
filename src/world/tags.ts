@@ -1,5 +1,5 @@
 // The blocks that put a map or the calendars in any page, and which pages show a map of their own accord.
-import { inners, innerOf, mapOf } from './atlas';
+import { inners, mapOf } from './atlas';
 import { WEB } from './assets';
 import { nameOf } from './globe';
 import { Index, last, property } from './index';

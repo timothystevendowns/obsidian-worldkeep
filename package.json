@@ -5,7 +5,6 @@
   "description": "Worldkeep's globe and timeline inside Obsidian",
   "license": "MIT",
   "scripts": {
-    "pull": "node scripts/pull.mjs",
     "check": "tsc --noEmit",
     "test": "node --test --import tsx tests/*.test.ts",
     "build": "npm run check && node scripts/build.mjs",

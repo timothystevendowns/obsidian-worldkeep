@@ -1,4 +1,4 @@
-import { App, Menu, ItemView, Notice, Platform, Plugin, TAbstractFile, TFile, View, WorkspaceLeaf, addIcon, setIcon, setTooltip } from 'obsidian';
+import { Menu, ItemView, Notice, Platform, Plugin, TAbstractFile, TFile, View, WorkspaceLeaf, addIcon, setIcon, setTooltip } from 'obsidian';
 import { EVENTS_VIEW, EventCard, EventsView, blankEvent, keepDay } from './events';
 import { BEASTS_VIEW, BeastsView, fresh } from './beasts';
 import { Editor } from './editor';
@@ -18,7 +18,7 @@ import { World } from './world';
 import { CALENDAR_FILE, WorldDate, calendars } from './world/calendar';
 import { settled } from './world/days';
 import { apply, current } from './world/edits';
-import { dayNote, written } from './world/entry';
+import { written } from './world/entry';
 import { called, saved } from './world/events';
 import { PINS, everywhere, follow, read, write } from './world/pins';
 import { BRANDS } from './brands';
@@ -188,9 +188,9 @@ export default class Worldkeep extends Plugin {
     this.addCommand({ id: 'website', name: 'Get the website ready', callback: () => void website(this.app, this.world) });
     // Obsidian leaves any tab that isn't a note for the last note when Escape is pressed, even if that only closed a menu or a card. Worldkeep's tabs stay.
     this.registerDomEvent(document, 'keydown', e => { if (e.key === 'Escape' && this.app.workspace.getActiveViewOfType(ItemView)?.getViewType().startsWith('worldkeep-')) e.preventDefault(); });
-    this.addSettingTab(new SettingsPage(this)); this.addCommand({ id: 'connect', name: 'Connect Worldkeep to AI', callback: settings }); this.addCommand({ id: 'settings', name: 'Choose what Worldkeep does', callback: settings });
+    this.addSettingTab(new SettingsPage(this)); this.addCommand({ id: 'connect', name: 'Connect to AI', callback: settings }); this.addCommand({ id: 'settings', name: 'Choose what is on', callback: settings });
     this.app.workspace.onLayoutReady(() => { void takeOver(this.app); void adoptMoon(this.world).catch(e => console.error('Worldkeep', e)); this.arrange(); this.fit(); this.showStrip(); if (Platform.isDesktop && !this.kept.stay && canMove(this.app)) offerMove(this.app, () => void this.moveAssets(), () => void this.saveData(this.kept = { ...this.kept, stay: true })); });
-    this.addCommand({ id: 'move-assets', name: 'Move the maps and tokens to the Worldkeep folder', checkCallback: ask => { if (!canMove(this.app)) return false; if (!ask) void this.moveAssets(); return true; } });
+    this.addCommand({ id: 'move-assets', name: 'Move the maps and tokens to their own folder', checkCallback: ask => { if (!canMove(this.app)) return false; if (!ask) void this.moveAssets(); return true; } });
     this.register(followPage(this.app, this.world));
     plans(this, this.world); tags(this, this.world);
     this.registerEvent(this.app.vault.on('rename', (file, from) => { this.renames = this.renames.then(() => this.renamed(file, from)); }));

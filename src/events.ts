@@ -1,16 +1,16 @@
 // Days and Events: lists of the long events, of what happened on one day, of spans, of movements and of the days themselves, and the cards that make and change them.
-import { App, ButtonComponent, Component, MarkdownRenderer, WorkspaceLeaf, setIcon } from 'obsidian';
-import { Card, DayCard, MoveCard, asText, dayPicker, free, latest, noted, offers, storyBox } from './forms';
+import { App, Component, MarkdownRenderer, WorkspaceLeaf, setIcon } from 'obsidian';
+import { Card, DayCard, MoveCard, asText, dayPicker, free, latest, noted, storyBox } from './forms';
 import { Details } from './details';
 import { chipBox } from './shown';
 import { EraseCard } from './erase';
 import { Message, Panes, Tool } from './panes';
 import type { State, World } from './world';
 import { WorldDate, calendars } from './world/calendar';
-import { ORDER, PARTS, Part, Plan, Row, blankRow, label, moved, planOf, rewritten, saved as savedDay, saying } from './world/daynote';
+import { ORDER, PARTS, Part, Plan, Row, label, moved, planOf, rewritten, saved as savedDay, saying } from './world/daynote';
 import { apply } from './world/edits';
-import { Choice, choices, dayNote, matches } from './world/entry';
-import { Item, called, items, key, removed, saved, wrong } from './world/events';
+import { Choice, choices, matches } from './world/entry';
+import { Item, called, items, key, saved, wrong } from './world/events';
 import { within } from './world/belong';
 import { Index, Problem, last } from './world/index';
 import { HUES, hueOf, spans } from './world/timeline';
@@ -109,7 +109,7 @@ export class EventsView extends Panes {
 
   private failed = (e: unknown): void => { this.message = { text: e instanceof Error ? e.message : String(e), bad: true }; this.footer(); };
   /** Saves something from a card, and opens what `find` finds of it after. */
-  private async done(message: Message, find: () => string | undefined): Promise<void> { await new Promise(r => setTimeout(r, 300)); await this.read(); this.choose(find()); this.message = message; this.footer(); }
+  private async done(message: Message, find: () => string | undefined): Promise<void> { await new Promise(r => window.setTimeout(r, 300)); await this.read(); this.choose(find()); this.message = message; this.footer(); }
   /** A new day, or one there is already. A new line starts out in the day that is open. */
   addDay(part?: Part): void { void this.world.state().then(s => { const i = this.now; this.day(i && i.sort !== 'long' ? WorldDate.of(i.from) : latest(s), part ? { part } : {}, s); }).catch(this.failed); }
   private day(date: WorldDate, at: { fixed?: boolean; part?: Part; line?: string }, state = this.state): void {

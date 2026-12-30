@@ -5,11 +5,11 @@ import { Card } from './forms';
 import { Panes, Tool, copy, said } from './panes';
 import { tokenRow } from './tokens';
 import type { State, World } from './world';
-import { ABILITIES, Block, PARTS, STATS, blank, blocks, html, modifier, rating, read, tokensOf, withBlock, withTokens, withXP, xpOf } from './world/beasts';
+import { ABILITIES, Block, PARTS, STATS, blank, blocks, modifier, rating, read, tokensOf, withBlock, withTokens, withXP, xpOf } from './world/beasts';
 import { Change, apply } from './world/edits';
 import { Index, Problem } from './world/index';
 import { fileName } from './world/note';
-import { Kind, Lore, Record_, challenge, newRecord, noteName, noteOf, place, records, kindOf } from './world/records';
+import { Kind, Record_, challenge, newRecord, noteName, noteOf, place, records, kindOf } from './world/records';
 import { Noted, afterwards, played } from './world/sessions';
 
 export const BEASTS_VIEW = 'worldkeep-beasts';

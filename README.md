@@ -99,7 +99,7 @@ There is no AI inside Worldkeep. But you can connect your own, such as Claude or
 - Worldkeep has no account, no ads and no tracking, and sends your notes nowhere.
 - It only opens other websites when you click a link, such as the one to Inkarnate.
 - If you connect an AI, whatever it reads in your vault goes to the company that runs it. It can also bring in pictures from your computer when you ask it to.
-- The ChatGPT button puts a few files in your home folder, outside your vault, so that ChatGPT can find Worldkeep.
+- The ChatGPT button looks for Node.js on your computer, and puts a few files in your home folder, outside your vault, so that ChatGPT can find Worldkeep. Nothing happens there unless you click it.
 
 ### Something not right?
 

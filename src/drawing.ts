@@ -145,10 +145,10 @@ class Ball {
   constructor(at: HTMLElement, private size = 230) {
     const [c, g] = canvas(size * 1.5, size * 1.5); this.g = g; c.style.width = c.style.height = `${size}px`; c.addClass('wb-ball'); c.setAttr('aria-label', 'The map on a globe. Drag to turn it.'); at.append(c); let last: PointerEvent | undefined;
     c.onpointerdown = e => { c.setPointerCapture(e.pointerId); last = e; this.held = true; }; c.onpointermove = e => { if (!last) return; this.lon -= (e.clientX - last.clientX) / size * 2.4; this.lat = Math.max(-1.5, Math.min(1.5, this.lat + (e.clientY - last.clientY) / size * 2.4)); last = e; }; c.onpointerup = c.onpointercancel = () => { last = undefined; };
-    const turn = (t: number) => { if (!this.held) this.lon += Math.min(60, t - (this.was || t)) * 0.00035; this.was = t; this.draw(); this.id = requestAnimationFrame(turn); }; this.id = requestAnimationFrame(turn);
+    const turn = (t: number) => { if (!this.held) this.lon += Math.min(60, t - (this.was || t)) * 0.00035; this.was = t; this.draw(); this.id = window.requestAnimationFrame(turn); }; this.id = window.requestAnimationFrame(turn);
   }
   show(map: HTMLCanvasElement): void { const [, g] = canvas(1024, 512); g.fillStyle = SEA; g.fillRect(0, 0, 1024, 512); g.drawImage(map, 0, 0, 1024, 512); this.data = g.getImageData(0, 0, 1024, 512); }
-  stop(): void { cancelAnimationFrame(this.id); }
+  stop(): void { window.cancelAnimationFrame(this.id); }
   private draw(): void {
     const { g, data } = this, n = g.canvas.width, r = n / 2 - 1, out = g.createImageData(n, n); if (!data) return; const src = new Uint32Array(data.data.buffer), to = new Uint32Array(out.data.buffer), sy = Math.sin(this.lat), cy = Math.cos(this.lat);
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
@@ -211,7 +211,7 @@ export class DrawCard extends Card {
     window.clearTimeout(this.late); this.late = window.setTimeout(() => this.settle(), 140); this.paint();
   }
   private settle(): void { window.clearTimeout(this.late); this.late = 0; const s = this.sheet; if (s.z === this.z && s.x === this.x && s.y === this.y) return; s.see(this.z, this.x, this.y); s.replay(this.now); this.paint(); }
-  private paint(): void { if (this.due) return; this.due = requestAnimationFrame(() => { this.due = 0; const { view: g, sheet: s } = this, moved = s.z !== this.z || s.x !== this.x || s.y !== this.y, p = moved && this.last ? this.last : s.picture(), k = this.z / s.z, full = s.h * this.z; this.last = p; g.clearRect(0, 0, g.canvas.width, g.canvas.height); g.drawImage(p, (s.x - this.x) * full, (s.y - this.y) * full, p.width * k, p.height * k); if (this.z === 1 && !moved) this.ball?.show(p); }); }
+  private paint(): void { if (this.due) return; this.due = window.requestAnimationFrame(() => { this.due = 0; const { view: g, sheet: s } = this, moved = s.z !== this.z || s.x !== this.x || s.y !== this.y, p = moved && this.last ? this.last : s.picture(), k = this.z / s.z, full = s.h * this.z; this.last = p; g.clearRect(0, 0, g.canvas.width, g.canvas.height); g.drawImage(p, (s.x - this.x) * full, (s.y - this.y) * full, p.width * k, p.height * k); if (this.z === 1 && !moved) this.ball?.show(p); }); }
   private last?: HTMLCanvasElement;
   /** The outline of what a click would paint. */
   private ringed(): void {
@@ -241,5 +241,5 @@ export class DrawCard extends Card {
     const s = new Sheet(this.now.wide, this.now.wide ? 2048 : 2880); s.replay(this.now); const blob = await new Promise<Blob | null>(yes => s.picture().toBlob(yes, 'image/png')); if (!blob) throw new Error('The map couldn’t be made into a picture.');
     const png = kept(new Uint8Array(await blob.arrayBuffer()), tidy(this.now)); this.done({ data: png.slice().buffer as ArrayBuffer, wide: this.now.wide }); this.sure = true;
   }
-  close(): void { if (this.touched && !this.sure && this.now.strokes.length) { this.sure = true; this.tellOf('The map isn’t saved. Close it once more to throw it away.'); return; } this.ball?.stop(); window.clearTimeout(this.late); cancelAnimationFrame(this.due); super.close(); }
+  close(): void { if (this.touched && !this.sure && this.now.strokes.length) { this.sure = true; this.tellOf('The map isn’t saved. Close it once more to throw it away.'); return; } this.ball?.stop(); window.clearTimeout(this.late); window.cancelAnimationFrame(this.due); super.close(); }
 }

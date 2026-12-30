@@ -32,7 +32,7 @@ function leave(el: HTMLElement, way: Way, from: [number, number]): Animation[] {
 }
 /** The next map comes out of the blur over the one that is on its way. */
 function arrive(was: HTMLElement, el: HTMLElement, way: Way): void {
-  const [old, stays] = moving(was), end = () => drop(was); was.addClass('is-leaving'); stays.forEach(c => c.style.opacity = '0'); old.forEach(m => m.animate([{ opacity: m.matches('.names') ? 0 : 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-in', fill: 'forwards' }));
+  const [old, stays] = moving(was), end = () => drop(was); was.addClass('is-leaving'); stays.forEach(c => c.addClass('unseen')); old.forEach(m => m.animate([{ opacity: m.matches('.names') ? 0 : 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-in', fill: 'forwards' }));
   for (const m of moving(el)[0]) { m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 550, easing: 'ease-out' }); if (!calm()) m.animate([{ transform: `scale(${way === 'in' ? 0.6 : 1.7})`, filter: 'blur(10px)' }, { transform: 'scale(1)', filter: 'blur(0px)' }], { duration: 900, easing: 'cubic-bezier(.15,.6,.25,1)' }); }
   window.setTimeout(end, 620);
 }

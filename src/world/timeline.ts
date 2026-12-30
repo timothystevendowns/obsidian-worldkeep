@@ -1,6 +1,6 @@
 // The history of the world, read from the notes of its days.
 import type { Phases } from './moons';
-import { Told, calendars, toldCalendars, yearLength } from './calendar';
+import { Told, toldCalendars, yearLength } from './calendar';
 import { BREAK, Index, Problem, body, escape, isTags, last, links, order, plain, tags, target, trim, untagged, property } from './index';
 import { SECOND } from './characters';
 import { membersOf } from './belong';

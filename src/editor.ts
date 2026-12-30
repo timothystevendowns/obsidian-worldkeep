@@ -2,7 +2,7 @@
 import { ButtonComponent, Component } from 'obsidian';
 import { askErase, erase } from './erase';
 import { GoneCard, PinCard } from './forms';
-import { PlaceCard, freshPlace, keepPlace, makePlace, makeTrade, onList } from './placing';
+import { PlaceCard, freshPlace, keepPlace, makePlace, makeTrade } from './placing';
 import type { Editing, Live } from './live';
 import { WorldCard } from './setup';
 import { SKY, Skies, skyFile } from './sky';

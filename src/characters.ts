@@ -4,8 +4,8 @@ import { Card, asText, dayField, latest, offers, storyBox } from './forms';
 import { Panes, Tool, copy } from './panes';
 import { choosePictures, hueLine, huesOf, tokenRow } from './tokens';
 import type { State, World } from './world';
-import { WorldDate } from './world/calendar';
-import { ALL, FIELDS, Field, Moment, Paper, Person, SHEETS, address, changes, freeName, home, isPlayed, isWords, label, nobody, people, person, portraitHome, siteName, words, wrong } from './world/characters';
+
+import { ALL, FIELDS, Field, Moment, Paper, Person, SHEETS, address, changes, freeName, home, isPlayed, isWords, label, nobody, people, person, portraitHome, siteName, wrong } from './world/characters';
 import { apply, folder } from './world/edits';
 import { Choice, choices, matches, simple } from './world/entry';
 import { Detail, Details } from './details';

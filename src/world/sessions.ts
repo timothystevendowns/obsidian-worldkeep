@@ -6,7 +6,7 @@ import { drawn, thereIn } from './charts';
 import { Index, last, order } from './index';
 import { NoteDoc, cell, cells, fileName, natural, quote, unquote } from './note';
 import { theirs } from './players';
-import { inside, kindOf, missing, noteName, priced, records } from './records';
+import { kindOf, missing, noteName, priced, records } from './records';
 
 /** One thing the party earned XP for: a kind of monster, or a goal. Without `who`, everyone at the session shared it. */
 export interface Award { name: string; goal: boolean; number: number; xp: number; who?: string[] }
