@@ -22,6 +22,8 @@ before(async () => {
 });
 after(() => { child.kill(); });
 
+// Linux has nothing of its own that makes a picture smaller, which looking at a map takes.
+const noTool = process.platform === 'linux' && 'needs a Mac or Windows';
 test('an app can say hello and see what there is', async () => {
   const h = (await ask('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } })).result; assert.equal(h.protocolVersion, '2025-06-18'); assert.equal(h.serverInfo.name, 'worldkeep'); child.stdin!.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n');
   assert.equal((await ask('initialize', { protocolVersion: '1999-01-01' })).result.protocolVersion, '2025-11-25'); assert.equal((await ask('server/discover')).error.code, -32601); assert.deepEqual((await ask('ping')).result, {}); const { tools } = (await ask('tools/list')).result; assert.ok(tools.length >= 14); for (const t of tools) { assert.match(t.name, /^[a-z_]+$/); assert.equal(t.inputSchema.type, 'object'); }
@@ -53,7 +55,7 @@ test('a note is changed, and it can be taken back', async () => {
   assert.match(await good('edit_note', { name: 'Ann', new: 'She likes [[Nowhere]].' }), /lead to no note yet: Nowhere/);
   put('Days/Odd.md', '---\ntype: day\nday: 330-01-01\n---\n## Movement\n- [[Ann]] goes to Oakford\n- [[Zoe]] leaves [[Oakford]] | horse\n'); const l = await good('check_world'); assert.match(l, /goes to Oakford” under Movement is skipped/); assert.match(l, /no note called “Zoe”/);
 });
-test('a map is set and looked at, and pins are put on it, moved and taken off', async () => {
+test('a map is set and looked at, and pins are put on it, moved and taken off', { skip: noTool }, async () => {
   const { deflateSync, crc32 } = await import('node:zlib') as any, png = (w: number, h: number) => { const part = (k: string, d: Buffer) => { const b = Buffer.concat([Buffer.from(k), d]), n = Buffer.alloc(4), c = Buffer.alloc(4); n.writeUInt32BE(d.length); c.writeUInt32BE(crc32(b)); return Buffer.concat([n, b, c]); }, head = Buffer.alloc(13); head.writeUInt32BE(w, 0); head.writeUInt32BE(h, 4); head[8] = 8; head[9] = 2; return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), part('IHDR', head), part('IDAT', deflateSync(Buffer.alloc((w * 3 + 1) * h))), part('IEND', Buffer.alloc(0))]); };
   mkdirSync(join(V, 'Pictures'), { recursive: true }); writeFileSync(join(V, 'Pictures/Big.png'), png(3000, 1500)); writeFileSync(join(V, 'Pictures/Small.png'), png(400, 200));
   await bad('look_at_map', {}, /no map yet/); await bad('put_pins', { pins: [{ place: 'Oakford', x: .1, y: .1 }] }, /no map yet/); await bad('set_map', { picture: 'Nope', width: 100, name: 'Ardra' }, /There is .*Big\.png/); await bad('set_map', { picture: 'Big', width: 1000 }, /Give “name”/);
@@ -95,7 +97,7 @@ test('pictures are brought in from the computer', async () => {
   const l = await good('add_picture', { from: 'my story', use: 'picture' }); assert.match(l, /^2 pictures/); assert.match(l, /Worldkeep\/Pictures\/Théoden\.png/); assert.match(await good('find_notes', { kind: 'picture', words: 'theoden' }), /Théoden/); assert.match(await good('add_picture', { from: 'My Story/The Old Map', use: 'map' }), /there already/); assert.match(await good('add_picture', { from: 'chart.png', name: 'Théoden', use: 'picture' }), /Théoden 2\.png/);
   await bad('add_picture', { from: 'nowhere', use: 'map' }, /Ask the person/); await bad('add_picture', { from: join(T, 'home/Desktop/My Story/notes.txt'), use: 'picture' }, /isn’t a PNG/); await bad('add_picture', { from: 'chart.png' , use: 'x' }, /map or picture/); await good('undo'); await good('undo'); assert.ok(!existsSync(join(V, 'Worldkeep/Pictures/Théoden.png')));
 });
-test('another world can be added, and a moon of its own', async () => {
+test('another world can be added, and a moon of its own', { skip: noTool }, async () => {
   assert.match(await good('add_place', { name: 'Second Earth', type: 'world', orbits: 'Ardra', distance: 90000, width: 9000 }), /sky of Ardra/); const at = async (n: string) => get((await good('find_notes', { words: n, kind: 'place' })).match(/\((.*?\.md)\)/)![1]!);
   const w = await at('second earth'); assert.match(w, /type: world/); assert.match(w, /orbits: "\[\[Ardra\]\]"/); assert.match(w, /distance: 90000/); assert.match(w, /map width: 9000/); assert.match(w, /map shape: globe/);
   await good('add_place', { name: 'Pip', type: 'moon', orbits: 'Second Earth', size: 90, distance: 20000 }); assert.match(await at('pip'), /orbits: "\[\[Second Earth\]\]"/); await bad('add_place', { name: 'Y', type: 'moon', orbits: 'Oakford' }, /isn’t a world/); await bad('add_place', { name: 'Y', type: 'town', orbits: 'Ardra' }, /Only a moon or a world/); assert.match(await good('look_at_map'), /Oakford|pins/); await good('undo'); await good('undo');

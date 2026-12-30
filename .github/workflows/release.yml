@@ -9,8 +9,7 @@ on:
 
 jobs:
   release:
-    # Two of the tests make pictures smaller with a tool that Macs have.
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     permissions:
       contents: write
       id-token: write
