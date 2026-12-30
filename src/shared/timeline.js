@@ -121,7 +121,7 @@ function group(){const out=[];let c=null;for(const d of shown){const x=X(d.s+.5)
   const measure=c=>{c.x=(c.x0+c.x1)/2;c.n=c.list.length;c.r=c.n>1?Math.min(20,8+Math.sqrt(c.n)*1.4):5;return c},done=[];
   for(let c of out){measure(c);while(done.length&&c.x-done[done.length-1].x<c.r+done[done.length-1].r+3){const p=done.pop();c=measure({x0:p.x0,x1:c.x1,list:p.list.concat(c.list)})}done.push(c)}
   return done}
-function draw(){if(!W)return;g.clearRect(0,0,W,H);const span=W/ppd,xa=X(0),xb=X(END);
+function draw(){if(!W)return;if(!C.f){inks(root,C);inks(root.querySelector('.story'),K);if(!C.f)return}g.clearRect(0,0,W,H);const span=W/ppd,xa=X(0),xb=X(END);
   // The line itself, with a dot for every day something happened.
   const by=R.band;g.fillStyle=C.f;g.fillRect(xa,by-1,xb-xa,2);
   {g.fillStyle=C.f;for(const d of D.days){if(d.on)continue;const x=X(d.s+.5);if(x>-3&&x<W+3){g.beginPath();g.arc(x,by,2.5,0,7);g.fill()}}}

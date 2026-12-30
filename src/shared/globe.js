@@ -480,7 +480,8 @@ if((D.events||[]).length||PAST.length){let E=PAST.length?PAST:D.events.map(e=>({
  const step=s=>{if(!trip||trip.pos!=pos){const i=Math.min(N-2,Math.floor(pos+1e-9)),p=plan(i),a=E[i].d,b=E[i+1].d,d=day(pos);let l=0,h=p.all;if(b>a&&pos>i)for(let k=0;k<40;k++){const m=(l+h)/2;if(reach(p,m)<d)l=m;else h=m}else l=(pos-i)*p.all;trip={p,s:l}}
   trip.s+=s;while(trip.s>=trip.p.all&&trip.p.i<N-2)trip={p:plan(trip.p.i+1),s:trip.s-trip.p.all};const{p}=trip,i=p.i,a=E[i].d,b=E[i+1].d,f=clamp(trip.s/p.all,0,1);pos=f>=1?i+1:i+Math.min(1-1e-9,b>a?clamp((reach(p,trip.s)-a)/(b-a),0,1):f);trip.pos=pos};
  const onward=s=>{if(hurry)return step(s);const d=day(pos)+s;pos=Math.max(pos,d>=E[N-1].d?N-1:when(d))};
- let seen0=null;const turnDial=()=>{const T=day(pos),w=dial.clientWidth,v=seen0==null?0:Math.abs(T-seen0)*PX,k=[T.toFixed(3),now,w,dpr,v>.5].join();seen0=T;if(k==drawn||!w)return;drawn=k;PLAYER.draw(dial,C,{T,v,PX,E,at:calDay,S,rows,shade:s=>s.h||HUE[s.c%8],going:on1})};
+ // The colours can only be read once the page is on the screen, which it may not be yet when it is made.
+ let seen0=null;const turnDial=()=>{if(!C.f)inks(box,C);if(!C.f)return;const T=day(pos),w=dial.clientWidth,v=seen0==null?0:Math.abs(T-seen0)*PX,k=[T.toFixed(3),now,w,dpr,v>.5].join();seen0=T;if(k==drawn||!w)return;drawn=k;PLAYER.draw(dial,C,{T,v,PX,E,at:calDay,S,rows,shade:s=>s.h||HUE[s.c%8],going:on1})};
  const place=()=>box.classList.toggle('over',W<644);
  // Something is shown on the globe while events or epochs are ticked or anyone is followed: with the events alone, with the ways of those followed, or with both, one after another by their days.
  const awake=()=>{const on=ev||ep||crew.length>0;if(on==acting)return;acting=on;shut();if(on){spin=false;vl=vt=0}else{run(false);clear()}};
