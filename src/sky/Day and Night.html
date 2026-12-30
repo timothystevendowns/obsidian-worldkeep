@@ -1,0 +1,39 @@
+<!doctype html>
+<title>Day and Night</title>
+<meta name="starts" content="on">
+<!-- A layer for Worldkeep's globe: the sun goes round the world, and lamps come on where people live. Close in, it is always day. -->
+<script type="x-shader/x-fragment">
+// The sun goes westward round the world once a turn. It starts where dusk is halfway over the first view.
+vec3 sun() { float l = -2.0595 - turn * 6.2831853, h = .2618; return vec3(cos(h) * sin(l), sin(h), cos(h) * cos(l)); }
+vec3 shade(vec3 p, vec2 map, vec3 world, float time) {
+  // A full moon lights the ground under it.
+  float full = (moon * 30. - 14.5) / 30. * 6.2831853, ml = -2.0595 - turn * 6.2831853 + 3.1415927 + full, mh = .610 * cos(full), moonlit = (.5 + .5 * cos(full)) * max(0., dot(p, vec3(cos(mh) * sin(ml), sin(mh), cos(mh) * cos(ml))));
+  float night = (1. - smoothstep(1.7, 3., zoom)) * (1. - bright);
+  // Night is moonlit blue, so the map can still be read.
+  return mix(vec3(1.), mix(vec3(.27, .33, .49) + vec3(.13, .14, .15) * moonlit, vec3(1.), smoothstep(-.16, .2, dot(p, sun()))), night);
+}
+</script>
+<script type="x-shader/x-places">
+vec3 sun() { float l = -2.0595 - turn * 6.2831853, h = .2618; return vec3(cos(h) * sin(l), sin(h), cos(h) * cos(l)); }
+// Lamplight, the gold of old Paris: one small lamp for a town, and a little cluster of them in a soft glow for a city. A teleport tower has a faint purple one, and a ruin has none.
+Light light(Place a, int i) {
+  Light l = Light(a.at, vec3(0.), vec3(0.), 0.);
+  float dark = (1. - smoothstep(1.7, 3., zoom)) * (1. - bright) * (1. - smoothstep(-.16, .1, dot(a.at, sun()))), b = 0.;
+  if (a.ruin || dark <= 0.) return l;
+  bool tower = a.kind == TOWER;
+  if (a.kind == TOWN && i == 0) { b = .7; l.size = 4.; }
+  if (tower && i == 0) { b = .75; l.size = 4.4; }
+  if (a.kind == CITY) {
+    if (i == 0) { b = .24; l.size = -.025; }
+    else {
+      float k = float(i - 1), turned = k * 2.4 + dot(a.at, vec3(310., 170., 230.)), far = .0036 * sqrt(k / 9.);
+      vec3 north = normalize(vec3(0., 1., 0.) - a.at * a.at.y), east = cross(north, a.at);
+      l.at = normalize(a.at + (east * sin(turned) + north * cos(turned)) * far);
+      b = (i - 1) % 3 == 0 ? .62 : .42; l.size = 2.4;
+    }
+  }
+  l.colour = (tower ? vec3(.55, .2, 1.) : vec3(1., .6, .22)) * b * dark;
+  l.core = (tower ? vec3(.78, .5, 1.) : vec3(1., .82, .5)) * b * dark;
+  return l;
+}
+</script>

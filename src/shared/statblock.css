@@ -1,0 +1,96 @@
+/* D&D stat blocks and statistics charts. The same rules go in a vault snippet (notes) and in publish.css (website).
+   The website and the app add statblock-dark.css, which only changes the colours. */
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+.sb { --sb-red: #58180d; --sb-ink: #1c1c1c; --sb-grey: #5f5f5f; --sb-rule: #58180d; --sb-strong: #1c1c1c;
+  --sb-edge: #fff; --sb-edge-line: #cfc9b8; --sb-paper: #f4f2ee; --sb-paper-line: #b9ad8a;
+  --sb-phys: #ece2d6; --sb-phys2: #e0d6d0; --sb-ment: #dcdfd9; --sb-ment2: #d8d2d4;
+  box-sizing: border-box; max-width: 1100px; margin: 1.2em auto; padding: 9px; border: 1px solid var(--sb-edge-line); border-radius: 10px;
+  background: var(--sb-edge); box-shadow: 0 0 6px rgba(0,0,0,.35); color: var(--sb-ink); font: 400 17px/1.42 'Alegreya Sans', Carlito, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums; }
+.sb * { box-sizing: border-box; }
+.sb-in { background: var(--sb-paper); border: 1px solid var(--sb-paper-line); border-radius: 6px; padding: 14px 18px 16px; }
+.sb-name, .sb-h { font-family: 'Alegreya SC', Lora, serif; color: var(--sb-red); line-height: 1.2; }
+.sb-name { font-size: 2em; font-weight: 700; border-bottom: 1.5px solid var(--sb-rule); margin-bottom: 6px; }
+.sb-h { font-size: 1.4em; font-weight: 500; border-bottom: 1px solid var(--sb-rule); margin: 14px 0 9px; }
+.sb-cols { columns: 2 340px; column-gap: 24px; }
+.sb-meta { color: var(--sb-grey); font-style: italic; margin-bottom: 8px; }
+.sb-line { margin-bottom: 3px; }
+/* Words that lead to the rules. */
+.sb a, .sb a:visited { color: inherit; background: none; padding: 0; text-decoration: underline dotted; text-decoration-color: var(--sb-grey); text-underline-offset: 3px; cursor: pointer; }
+.sb a:hover { color: var(--sb-red); text-decoration-style: solid; }
+.sb-line b { color: var(--sb-red); }
+.sb-line b + b, .sb-gap { margin-left: 1em; }
+.sb-abilities { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px; margin: 6px 0 10px; break-inside: avoid; }
+.sb-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; text-align: center; }
+.sb-row span { padding: 3px 4px; }
+.sb-row span:first-child { text-align: left; padding-left: 10px; font-weight: 700; color: var(--sb-red); }
+.sb-head span { color: var(--sb-grey); font-size: .72em; padding: 0; }
+.sb-phys span { background: var(--sb-phys); }
+.sb-phys span:nth-child(n+3) { background: var(--sb-phys2); }
+.sb-ment span { background: var(--sb-ment); }
+.sb-ment span:nth-child(n+3) { background: var(--sb-ment2); }
+/* Keeps a heading with the first entry under it. */
+.sb-keep { break-inside: avoid; }
+.sb-entry { margin-bottom: 10px; orphans: 2; widows: 2; }
+.sb-entry b { color: var(--sb-strong); font-style: italic; }
+.sb-uses { color: var(--sb-grey); font-style: italic; }
+
+/* A stat block shown inside another note: just the card, without the note's frame or heading. */
+.markdown-embed:has(.sb) { border: 0; padding: 0; background: none; }
+.markdown-embed:has(.sb) .markdown-embed-title, .markdown-embed:has(.sb) h2[data-heading="Stat Block"] { display: none; }
+
+/* Worldkeep's statistics charts. */
+.wb-chart { --wb-ink: var(--text-normal, #dddddd); --wb-soft: var(--text-muted, #a3a3a3); --wb-color: var(--interactive-accent, #71bf98); --wb-rule: var(--background-modifier-border, #383838); --wb-under: var(--background-modifier-hover, rgba(255,255,255,.06));
+  box-sizing: border-box; margin: 1em 0 1.6em; padding: 16px 18px; border: 1px solid var(--wb-rule); border-radius: 8px;
+  background: var(--background-primary-alt, #232323); color: var(--wb-ink); font-family: var(--font-interface, inherit); font-size: 15px; line-height: 1.35; font-variant-numeric: lining-nums; }
+.wb-chart * { box-sizing: border-box; }
+.wb-row { display: grid; grid-template-columns: minmax(90px, 32%) 1fr; gap: 10px; align-items: center; padding: 2px 0; }
+.wb-row:hover { background: var(--wb-under); }
+.wb-row .wb-name { text-align: right; overflow-wrap: anywhere; }
+.wb-track { display: flex; align-items: center; gap: 6px; }
+.wb-bar { display: block; flex: none; min-width: 2px; height: 14px; background: var(--wb-color); border-radius: 0 4px 4px 0; }
+.wb-value { color: var(--wb-ink); font-size: .9em; white-space: nowrap; }
+.wb-chart summary { margin: 10px 0 6px; color: var(--text-accent, var(--wb-color)); cursor: pointer; }
+.wb-cols { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 240px; border-bottom: 1px solid var(--wb-soft); }
+.wb-many { margin: 10px 0 0 48px; gap: 0; }
+.wb-col { position: relative; flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.wb-col:hover { background: var(--wb-under); }
+.wb-col .wb-bar { width: 72%; max-width: 48px; min-width: 0; border-radius: 4px 4px 0 0; }
+.wb-many .wb-bar { width: 72%; border-radius: 2px 2px 0 0; }
+.wb-chart .wb-line { position: absolute; left: 0; right: 0; margin: 0; border-top: 1px solid var(--wb-rule); }
+.wb-line span { position: absolute; right: 100%; top: -.7em; padding-right: 8px; color: var(--wb-soft); font-size: .85em; white-space: nowrap; }
+.wb-axis { display: flex; justify-content: space-between; padding-top: 6px; color: var(--wb-soft); font-size: .9em; }
+.wb-many + .wb-axis { margin-left: 48px; }
+.wb-each { gap: 2px; }
+.wb-each span { flex: 1 1 0; min-width: 0; text-align: center; }
+.wb-stack { display: flex; flex: none; gap: 1px; min-width: 2px; height: 14px; border-radius: 0 4px 4px 0; overflow: hidden; }
+.wb-part { display: block; min-width: 0; }
+.wb-part:hover, .wb-col:hover .wb-bar { filter: brightness(1.12); }
+/* Rows and session bars link to the published notes, but never look like links: the highlight under the pointer is enough. */
+.wb-chart a { padding: 0; color: inherit !important; background-image: none; font: inherit !important; text-decoration: none !important; cursor: pointer; }
+.wb-chart a.wb-row { padding: 2px 0; }
+.wb-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; color: var(--wb-ink); }
+.wb-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.wb-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+/* Who played: a row per session and a column of swords per player. */
+.wb-chart[data-chart^="played-"] { overflow-x: auto; }
+.wb-play { display: flex; align-items: center; min-width: max-content; padding: 4px 0; }
+.wb-play:not(.wb-head):hover { background: var(--wb-under); }
+.wb-date { flex: 0 0 96px; white-space: nowrap; }
+.wb-session { flex: 1 1 0; min-width: 165px; padding-right: 12px; }
+.wb-who { flex: 0 0 34px; height: 22px; }
+.wb-here { background: var(--wb-color); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 d=%22M3.5 3.5l17 17M14.5 19.5l5-5M20.5 3.5l-17 17M9.5 19.5l-5-5%22/%3E%3C/svg%3E") center / 21px 21px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 d=%22M3.5 3.5l17 17M14.5 19.5l5-5M20.5 3.5l-17 17M9.5 19.5l-5-5%22/%3E%3C/svg%3E") center / 21px 21px no-repeat; }
+.wb-head { align-items: flex-end; padding-bottom: 8px; font-weight: 700; font-size: 1.15em; line-height: 1.2; }
+.wb-head .wb-who { display: flex; justify-content: center; height: auto; }
+.wb-head .wb-who > span { writing-mode: vertical-rl; transform: rotate(180deg); }
+@media (max-width: 500px) { .wb-date { flex-basis: 84px; } .wb-session { min-width: 130px; } .wb-who { flex-basis: 27px; } }
+@media (max-width: 500px) { .wb-each span { font-size: .8em; } .wb-each span:nth-child(even) { visibility: hidden; } }
+/* The years keep a colour each, in the theme's own shades. */
+.wb-chart [style*="#3f7ff5"] { background: var(--color-blue, #3f7ff5) !important; }
+.wb-chart [style*="#d3a4ff"] { background: var(--color-purple, #d3a4ff) !important; }
+.wb-chart [style*="#4fdc86"] { background: var(--color-green, #4fdc86) !important; }
+.wb-chart [style*="#ec52bd"] { background: var(--color-pink, #ec52bd) !important; }
+.wb-chart [style*="#86e6e6"] { background: var(--color-cyan, #86e6e6) !important; }
+.wb-chart [style*="#f0605a"] { background: var(--color-red, #f0605a) !important; }
+.wb-chart [style*="#ffd84f"] { background: var(--color-yellow, #ffd84f) !important; }
+.wb-chart [style*="#ff9f4a"] { background: var(--color-orange, #ff9f4a) !important; }

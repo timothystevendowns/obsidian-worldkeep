@@ -1,0 +1,2336 @@
+[
+{
+"name": "Acid",
+"category": "Weapon",
+"cost": 25.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"alchemist"
+],
+"tech": 0
+},
+{
+"name": "Alchemist's Fire",
+"category": "Weapon",
+"cost": 50.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"alchemist"
+],
+"tech": 0
+},
+{
+"name": "Alchemist's Supplies",
+"category": "Tools",
+"cost": 50.0,
+"weight": 8.0,
+"detail": "",
+"shops": [
+"alchemist",
+"artisan"
+],
+"tech": 0
+},
+{
+"name": "Antitoxin",
+"category": "Potion",
+"cost": 50.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"alchemist",
+"general",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Arrows (20)",
+"category": "Ammunition",
+"cost": 1.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"fletcher"
+],
+"tech": 0
+},
+{
+"name": "Backpack",
+"category": "Equipment Pack",
+"cost": 2.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Ball Bearings",
+"category": "Adventuring Gear",
+"cost": 1.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"fence",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Barrel",
+"category": "Adventuring Gear",
+"cost": 2.0,
+"weight": 70.0,
+"detail": "",
+"shops": [
+"general",
+"shipwright"
+],
+"tech": 0
+},
+{
+"name": "Basket",
+"category": "Adventuring Gear",
+"cost": 0.4,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"general"
+],
+"tech": 0
+},
+{
+"name": "Battleaxe",
+"category": "Weapon",
+"cost": 10.0,
+"weight": 4.0,
+"detail": "1d8 slashing, Versatile (1d10); mastery: Topple",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Bedroll",
+"category": "Adventuring Gear",
+"cost": 1.0,
+"weight": 7.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter",
+"tailor"
+],
+"tech": 0
+},
+{
+"name": "Bell",
+"category": "Adventuring Gear",
+"cost": 1.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"blacksmith",
+"curio",
+"general",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Blanket",
+"category": "Adventuring Gear",
+"cost": 0.5,
+"weight": 3.0,
+"detail": "",
+"shops": [
+"general",
+"stables",
+"tailor"
+],
+"tech": 0
+},
+{
+"name": "Block and Tackle",
+"category": "Adventuring Gear",
+"cost": 1.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"general",
+"shipwright"
+],
+"tech": 1
+},
+{
+"name": "Blowgun",
+"category": "Weapon",
+"cost": 10.0,
+"weight": 1.0,
+"detail": "1 piercing, Ammunition (Range 25/100; Needle), Loading; mastery: Vex",
+"shops": [
+"fletcher"
+],
+"tech": 0
+},
+{
+"name": "Bolts (20)",
+"category": "Ammunition",
+"cost": 1.0,
+"weight": 1.5,
+"detail": "",
+"shops": [
+"fletcher"
+],
+"tech": 1
+},
+{
+"name": "Book",
+"category": "Adventuring Gear",
+"cost": 25.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"arcane",
+"curio",
+"general",
+"temple"
+],
+"tech": 1
+},
+{
+"name": "Bottle, Glass",
+"category": "Adventuring Gear",
+"cost": 2.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"alchemist",
+"general"
+],
+"tech": 1
+},
+{
+"name": "Breastplate",
+"category": "Armor",
+"cost": 400.0,
+"weight": 20.0,
+"detail": "AC 14 + Dex modifier (max 2)",
+"shops": [
+"armourer"
+],
+"tech": 1
+},
+{
+"name": "Brewer's Supplies",
+"category": "Tools",
+"cost": 20.0,
+"weight": 9.0,
+"detail": "",
+"shops": [
+"alchemist",
+"artisan"
+],
+"tech": 0
+},
+{
+"name": "Bucket",
+"category": "Adventuring Gear",
+"cost": 0.05,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"general"
+],
+"tech": 0
+},
+{
+"name": "Bullets, Firearm (10)",
+"category": "Ammunition",
+"cost": 3.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"gunsmith"
+],
+"tech": 2
+},
+{
+"name": "Bullets, Sling (20)",
+"category": "Ammunition",
+"cost": 0.04,
+"weight": 1.5,
+"detail": "",
+"shops": [
+"fletcher",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Burglar's Pack",
+"category": "Equipment Pack",
+"cost": 16.0,
+"weight": 42.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Calligrapher's Supplies",
+"category": "Tools",
+"cost": 10.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"arcane",
+"artisan"
+],
+"tech": 0
+},
+{
+"name": "Caltrops",
+"category": "Adventuring Gear",
+"cost": 1.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"fence",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Camel",
+"category": "Mount",
+"cost": 50.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Candle",
+"category": "Adventuring Gear",
+"cost": 0.01,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"general",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Carpenter's Tools",
+"category": "Tools",
+"cost": 8.0,
+"weight": 6.0,
+"detail": "",
+"shops": [
+"artisan"
+],
+"tech": 0
+},
+{
+"name": "Carriage",
+"category": "Land Vehicle",
+"cost": 100.0,
+"weight": 600.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 1
+},
+{
+"name": "Cart",
+"category": "Land Vehicle",
+"cost": 15.0,
+"weight": 200.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Cartographer's Tools",
+"category": "Tools",
+"cost": 15.0,
+"weight": 6.0,
+"detail": "",
+"shops": [
+"arcane",
+"artisan",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Case, Crossbow Bolt",
+"category": "Adventuring Gear",
+"cost": 1.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"general"
+],
+"tech": 0
+},
+{
+"name": "Case, Map or Scroll",
+"category": "Scroll",
+"cost": 1.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"arcane",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Chain",
+"category": "Adventuring Gear",
+"cost": 5.0,
+"weight": 10.0,
+"detail": "",
+"shops": [
+"blacksmith",
+"general",
+"shipwright"
+],
+"tech": 1
+},
+{
+"name": "Chain Mail",
+"category": "Armor",
+"cost": 75.0,
+"weight": 55.0,
+"detail": "AC 16, Str 13, Stealth disadvantage",
+"shops": [
+"armourer"
+],
+"tech": 1
+},
+{
+"name": "Chain Shirt",
+"category": "Armor",
+"cost": 50.0,
+"weight": 20.0,
+"detail": "AC 13 + Dex modifier (max 2)",
+"shops": [
+"armourer"
+],
+"tech": 0
+},
+{
+"name": "Chariot",
+"category": "Land Vehicle",
+"cost": 250.0,
+"weight": 100.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Chest",
+"category": "Adventuring Gear",
+"cost": 5.0,
+"weight": 25.0,
+"detail": "",
+"shops": [
+"general"
+],
+"tech": 0
+},
+{
+"name": "Climber's Kit",
+"category": "Tools",
+"cost": 25.0,
+"weight": 12.0,
+"detail": "",
+"shops": [
+"artisan",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Clothes, Fine",
+"category": "Adventuring Gear",
+"cost": 15.0,
+"weight": 6.0,
+"detail": "",
+"shops": [
+"general",
+"tailor"
+],
+"tech": 1
+},
+{
+"name": "Clothes, Traveler's",
+"category": "Adventuring Gear",
+"cost": 2.0,
+"weight": 4.0,
+"detail": "",
+"shops": [
+"general",
+"tailor"
+],
+"tech": 0
+},
+{
+"name": "Club",
+"category": "Weapon",
+"cost": 0.1,
+"weight": 2.0,
+"detail": "1d4 bludgeoning, Light; mastery: Slow",
+"shops": [
+"blacksmith",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Cobbler's Tools",
+"category": "Tools",
+"cost": 5.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"artisan",
+"tailor",
+"tanner"
+],
+"tech": 0
+},
+{
+"name": "Component Pouch",
+"category": "Adventuring Gear",
+"cost": 25.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"arcane",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Cook's Utensils",
+"category": "Tools",
+"cost": 1.0,
+"weight": 8.0,
+"detail": "",
+"shops": [
+"artisan"
+],
+"tech": 0
+},
+{
+"name": "Costume",
+"category": "Adventuring Gear",
+"cost": 5.0,
+"weight": 4.0,
+"detail": "",
+"shops": [
+"fence",
+"general",
+"tailor"
+],
+"tech": 0
+},
+{
+"name": "Crowbar",
+"category": "Adventuring Gear",
+"cost": 2.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"fence",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Dagger",
+"category": "Weapon",
+"cost": 2.0,
+"weight": 1.0,
+"detail": "1d4 piercing, Finesse, Light, Thrown (Range 20/60); mastery: Nick",
+"shops": [
+"blacksmith",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Dart",
+"category": "Weapon",
+"cost": 0.05,
+"weight": 0.25,
+"detail": "1d4 piercing, Finesse, Thrown (Range 20/60); mastery: Vex",
+"shops": [
+"fletcher"
+],
+"tech": 0
+},
+{
+"name": "Diplomat's Pack",
+"category": "Equipment Pack",
+"cost": 39.0,
+"weight": 39.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 1
+},
+{
+"name": "Disguise Kit",
+"category": "Tools",
+"cost": 25.0,
+"weight": 3.0,
+"detail": "",
+"shops": [
+"artisan",
+"fence"
+],
+"tech": 0
+},
+{
+"name": "Druidic Focus, Sprig of Mistletoe",
+"category": "Spellcasting Focus",
+"cost": 1.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"arcane",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Druidic Focus, Wooden Staff",
+"category": "Spellcasting Focus",
+"cost": 5.0,
+"weight": 4.0,
+"detail": "",
+"shops": [
+"arcane",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Druidic Focus, Yew Wand",
+"category": "Spellcasting Focus",
+"cost": 10.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"arcane",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Dungeoneer's Pack",
+"category": "Equipment Pack",
+"cost": 12.0,
+"weight": 55.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Elephant",
+"category": "Mount",
+"cost": 200.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Entertainer's Pack",
+"category": "Equipment Pack",
+"cost": 40.0,
+"weight": 58.5,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Explorer's Pack",
+"category": "Equipment Pack",
+"cost": 10.0,
+"weight": 55.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Feed (per day)",
+"category": "Adventuring Gear",
+"cost": 0.05,
+"weight": 10.0,
+"detail": "",
+"shops": [
+"general",
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Flail",
+"category": "Weapon",
+"cost": 10.0,
+"weight": 2.0,
+"detail": "1d8 bludgeoning; mastery: Sap",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Flask",
+"category": "Adventuring Gear",
+"cost": 0.02,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"alchemist",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Forgery Kit",
+"category": "Tools",
+"cost": 15.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"artisan",
+"fence"
+],
+"tech": 0
+},
+{
+"name": "Galley",
+"category": "Waterborne Vehicle",
+"cost": 30000.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"shipwright"
+],
+"tech": 1
+},
+{
+"name": "Gaming Set, Dice",
+"category": "Tools",
+"cost": 0.1,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 0
+},
+{
+"name": "Gaming Set, Dragonchess",
+"category": "Tools",
+"cost": 1.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 0
+},
+{
+"name": "Gaming Set, Playing Cards",
+"category": "Tools",
+"cost": 0.5,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 0
+},
+{
+"name": "Gaming Set, Three-Dragon Ante",
+"category": "Tools",
+"cost": 1.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 0
+},
+{
+"name": "Glaive",
+"category": "Weapon",
+"cost": 20.0,
+"weight": 6.0,
+"detail": "1d10 slashing, Heavy, Reach, Two-Handed; mastery: Graze",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Glassblower's Tools",
+"category": "Tools",
+"cost": 30.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"artisan"
+],
+"tech": 1
+},
+{
+"name": "Grappling Hook",
+"category": "Adventuring Gear",
+"cost": 2.0,
+"weight": 4.0,
+"detail": "",
+"shops": [
+"blacksmith",
+"general",
+"outfitter"
+],
+"tech": 1
+},
+{
+"name": "Greataxe",
+"category": "Weapon",
+"cost": 30.0,
+"weight": 7.0,
+"detail": "1d12 slashing, Heavy, Two-Handed; mastery: Cleave",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Greatclub",
+"category": "Weapon",
+"cost": 0.2,
+"weight": 10.0,
+"detail": "1d8 bludgeoning, Two-Handed; mastery: Push",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Greatsword",
+"category": "Weapon",
+"cost": 50.0,
+"weight": 6.0,
+"detail": "2d6 slashing, Heavy, Two-Handed; mastery: Graze",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Halberd",
+"category": "Weapon",
+"cost": 20.0,
+"weight": 6.0,
+"detail": "1d10 slashing, Heavy, Reach, Two-Handed; mastery: Cleave",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Half Plate Armor",
+"category": "Armor",
+"cost": 750.0,
+"weight": 40.0,
+"detail": "AC 15 + Dex modifier (max 2), Stealth disadvantage",
+"shops": [
+"armourer"
+],
+"tech": 1
+},
+{
+"name": "Hand Crossbow",
+"category": "Weapon",
+"cost": 75.0,
+"weight": 3.0,
+"detail": "1d6 piercing, Ammunition (Range 30/120; Bolt), Light, Loading; mastery: Vex",
+"shops": [
+"fletcher"
+],
+"tech": 1
+},
+{
+"name": "Handaxe",
+"category": "Weapon",
+"cost": 5.0,
+"weight": 2.0,
+"detail": "1d6 slashing, Light, Thrown (Range 20/60); mastery: Vex",
+"shops": [
+"blacksmith",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Healer's Kit",
+"category": "Tools",
+"cost": 5.0,
+"weight": 3.0,
+"detail": "",
+"shops": [
+"alchemist",
+"artisan",
+"general",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Heavy Crossbow",
+"category": "Weapon",
+"cost": 50.0,
+"weight": 18.0,
+"detail": "1d10 piercing, Ammunition (Range 100/400; Bolt), Heavy, Loading, Two-Handed; mastery: Push",
+"shops": [
+"fletcher"
+],
+"tech": 1
+},
+{
+"name": "Herbalism Kit",
+"category": "Tools",
+"cost": 5.0,
+"weight": 3.0,
+"detail": "",
+"shops": [
+"alchemist",
+"artisan"
+],
+"tech": 0
+},
+{
+"name": "Hide Armor",
+"category": "Armor",
+"cost": 10.0,
+"weight": 12.0,
+"detail": "AC 12 + Dex modifier (max 2)",
+"shops": [
+"armourer",
+"tanner"
+],
+"tech": 0
+},
+{
+"name": "Holy Symbol, Amulet",
+"category": "Adventuring Gear",
+"cost": 5.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"general",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Holy Symbol, Emblem",
+"category": "Adventuring Gear",
+"cost": 5.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"general",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Holy Symbol, Reliquary",
+"category": "Adventuring Gear",
+"cost": 5.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"general",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Holy Water",
+"category": "Weapon",
+"cost": 25.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"alchemist",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Horse (Draft)",
+"category": "Mount",
+"cost": 50.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Horse (Riding)",
+"category": "Mount",
+"cost": 75.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Hunting Trap",
+"category": "Adventuring Gear",
+"cost": 5.0,
+"weight": 25.0,
+"detail": "",
+"shops": [
+"blacksmith",
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Ink",
+"category": "Adventuring Gear",
+"cost": 10.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"arcane",
+"general"
+],
+"tech": 1
+},
+{
+"name": "Ink Pen",
+"category": "Adventuring Gear",
+"cost": 0.02,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"arcane",
+"general"
+],
+"tech": 1
+},
+{
+"name": "Javelin",
+"category": "Weapon",
+"cost": 0.5,
+"weight": 2.0,
+"detail": "1d6 piercing, Thrown (Range 30/120); mastery: Slow",
+"shops": [
+"blacksmith",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Jeweler's Tools",
+"category": "Tools",
+"cost": 25.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"artisan"
+],
+"tech": 0
+},
+{
+"name": "Jug",
+"category": "Adventuring Gear",
+"cost": 0.02,
+"weight": 4.0,
+"detail": "",
+"shops": [
+"alchemist",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Keelboat",
+"category": "Waterborne Vehicle",
+"cost": 3000.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"shipwright"
+],
+"tech": 0
+},
+{
+"name": "Ladder",
+"category": "Adventuring Gear",
+"cost": 0.1,
+"weight": 25.0,
+"detail": "",
+"shops": [
+"general"
+],
+"tech": 0
+},
+{
+"name": "Lamp",
+"category": "Adventuring Gear",
+"cost": 0.5,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"general"
+],
+"tech": 0
+},
+{
+"name": "Lance",
+"category": "Weapon",
+"cost": 10.0,
+"weight": 6.0,
+"detail": "1d10 piercing, Heavy, Reach, Two-Handed (unless mounted); mastery: Topple",
+"shops": [
+"blacksmith"
+],
+"tech": 1
+},
+{
+"name": "Lantern, Bullseye",
+"category": "Adventuring Gear",
+"cost": 10.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"general"
+],
+"tech": 1
+},
+{
+"name": "Lantern, Hooded",
+"category": "Adventuring Gear",
+"cost": 5.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter",
+"shipwright"
+],
+"tech": 1
+},
+{
+"name": "Leather Armor",
+"category": "Armor",
+"cost": 10.0,
+"weight": 10.0,
+"detail": "AC 11 + Dex modifier",
+"shops": [
+"armourer",
+"tanner"
+],
+"tech": 0
+},
+{
+"name": "Leatherworker's Tools",
+"category": "Tools",
+"cost": 5.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"artisan",
+"tailor",
+"tanner"
+],
+"tech": 0
+},
+{
+"name": "Light Crossbow",
+"category": "Weapon",
+"cost": 25.0,
+"weight": 5.0,
+"detail": "1d8 piercing, Ammunition (Range 80/320; Bolt), Loading, Two-Handed; mastery: Slow",
+"shops": [
+"fletcher"
+],
+"tech": 1
+},
+{
+"name": "Light Hammer",
+"category": "Weapon",
+"cost": 2.0,
+"weight": 2.0,
+"detail": "1d4 bludgeoning, Light, Thrown (Range 20/60); mastery: Nick",
+"shops": [
+"blacksmith",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Lock",
+"category": "Adventuring Gear",
+"cost": 10.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"blacksmith",
+"fence",
+"general"
+],
+"tech": 1
+},
+{
+"name": "Longbow",
+"category": "Weapon",
+"cost": 50.0,
+"weight": 2.0,
+"detail": "1d8 piercing, Ammunition (Range 150/600; Arrow), Heavy, Two-Handed; mastery: Slow",
+"shops": [
+"fletcher"
+],
+"tech": 0
+},
+{
+"name": "Longship",
+"category": "Waterborne Vehicle",
+"cost": 10000.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"shipwright"
+],
+"tech": 0
+},
+{
+"name": "Longsword",
+"category": "Weapon",
+"cost": 15.0,
+"weight": 3.0,
+"detail": "1d8 slashing, Versatile (1d10); mastery: Sap",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Mace",
+"category": "Weapon",
+"cost": 5.0,
+"weight": 4.0,
+"detail": "1d6 bludgeoning; mastery: Sap",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Magnifying Glass",
+"category": "Adventuring Gear",
+"cost": 100.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"arcane",
+"curio",
+"general"
+],
+"tech": 1
+},
+{
+"name": "Manacles",
+"category": "Adventuring Gear",
+"cost": 2.0,
+"weight": 6.0,
+"detail": "",
+"shops": [
+"blacksmith",
+"fence",
+"general"
+],
+"tech": 1
+},
+{
+"name": "Map",
+"category": "Adventuring Gear",
+"cost": 1.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"arcane",
+"general",
+"outfitter",
+"shipwright"
+],
+"tech": 0
+},
+{
+"name": "Mason's Tools",
+"category": "Tools",
+"cost": 10.0,
+"weight": 8.0,
+"detail": "",
+"shops": [
+"artisan"
+],
+"tech": 0
+},
+{
+"name": "Mastiff",
+"category": "Mount",
+"cost": 25.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Maul",
+"category": "Weapon",
+"cost": 10.0,
+"weight": 10.0,
+"detail": "2d6 bludgeoning, Heavy, Two-Handed; mastery: Topple",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Mirror",
+"category": "Adventuring Gear",
+"cost": 5.0,
+"weight": 0.5,
+"detail": "",
+"shops": [
+"curio",
+"fence",
+"general"
+],
+"tech": 1
+},
+{
+"name": "Morningstar",
+"category": "Weapon",
+"cost": 15.0,
+"weight": 4.0,
+"detail": "1d8 piercing; mastery: Sap",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Mule",
+"category": "Mount",
+"cost": 8.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Musical Instrument, Bagpipes",
+"category": "Tools",
+"cost": 30.0,
+"weight": 6.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 0
+},
+{
+"name": "Musical Instrument, Drum",
+"category": "Tools",
+"cost": 6.0,
+"weight": 3.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 0
+},
+{
+"name": "Musical Instrument, Dulcimer",
+"category": "Tools",
+"cost": 25.0,
+"weight": 10.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 1
+},
+{
+"name": "Musical Instrument, Flute",
+"category": "Tools",
+"cost": 2.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 0
+},
+{
+"name": "Musical Instrument, Horn",
+"category": "Tools",
+"cost": 3.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 0
+},
+{
+"name": "Musical Instrument, Lute",
+"category": "Tools",
+"cost": 35.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 0
+},
+{
+"name": "Musical Instrument, Lyre",
+"category": "Tools",
+"cost": 30.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 0
+},
+{
+"name": "Musical Instrument, Pan Flute",
+"category": "Tools",
+"cost": 12.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 0
+},
+{
+"name": "Musical Instrument, Shawm",
+"category": "Tools",
+"cost": 2.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 0
+},
+{
+"name": "Musical Instrument, Viol",
+"category": "Tools",
+"cost": 30.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"artisan",
+"curio"
+],
+"tech": 1
+},
+{
+"name": "Musket",
+"category": "Weapon",
+"cost": 500.0,
+"weight": 10.0,
+"detail": "1d12 piercing, Ammunition (Range 40/120; Bullet), Loading, Two-Handed; mastery: Slow",
+"shops": [
+"gunsmith"
+],
+"tech": 2
+},
+{
+"name": "Navigator's Tools",
+"category": "Tools",
+"cost": 25.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"arcane",
+"artisan",
+"outfitter"
+],
+"tech": 1
+},
+{
+"name": "Needles (50)",
+"category": "Ammunition",
+"cost": 1.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"fletcher"
+],
+"tech": 0
+},
+{
+"name": "Net",
+"category": "Weapon",
+"cost": 1.0,
+"weight": 3.0,
+"detail": "",
+"shops": [
+"fletcher",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Oil",
+"category": "Weapon",
+"cost": 0.1,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"alchemist",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Padded Armor",
+"category": "Armor",
+"cost": 5.0,
+"weight": 8.0,
+"detail": "AC 11 + Dex modifier, Stealth disadvantage",
+"shops": [
+"armourer",
+"tanner"
+],
+"tech": 0
+},
+{
+"name": "Painter's Supplies",
+"category": "Tools",
+"cost": 10.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"artisan"
+],
+"tech": 0
+},
+{
+"name": "Paper",
+"category": "Adventuring Gear",
+"cost": 0.2,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"arcane",
+"general"
+],
+"tech": 1
+},
+{
+"name": "Parchment",
+"category": "Adventuring Gear",
+"cost": 0.1,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"arcane",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Perfume",
+"category": "Adventuring Gear",
+"cost": 5.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"alchemist",
+"curio",
+"general",
+"temple"
+],
+"tech": 1
+},
+{
+"name": "Pike",
+"category": "Weapon",
+"cost": 5.0,
+"weight": 18.0,
+"detail": "1d10 piercing, Heavy, Reach, Two-Handed; mastery: Push",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Pistol",
+"category": "Weapon",
+"cost": 250.0,
+"weight": 3.0,
+"detail": "1d10 piercing, Ammunition (Range 30/90; Bullet), Loading; mastery: Vex",
+"shops": [
+"gunsmith"
+],
+"tech": 2
+},
+{
+"name": "Plate Armor",
+"category": "Armor",
+"cost": 1500.0,
+"weight": 65.0,
+"detail": "AC 18, Str 15, Stealth disadvantage",
+"shops": [
+"armourer"
+],
+"tech": 1
+},
+{
+"name": "Poison, Basic",
+"category": "Adventuring Gear",
+"cost": 100.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"alchemist",
+"fence",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Poisoner's Kit",
+"category": "Tools",
+"cost": 50.0,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"alchemist",
+"artisan",
+"fence"
+],
+"tech": 0
+},
+{
+"name": "Pole",
+"category": "Adventuring Gear",
+"cost": 0.05,
+"weight": 7.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Pony",
+"category": "Mount",
+"cost": 30.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Pot, Iron",
+"category": "Adventuring Gear",
+"cost": 2.0,
+"weight": 10.0,
+"detail": "",
+"shops": [
+"blacksmith",
+"general"
+],
+"tech": 1
+},
+{
+"name": "Potion of Healing",
+"category": "Potion",
+"cost": 50.0,
+"weight": 0.5,
+"detail": "",
+"shops": [
+"alchemist",
+"general",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Potter's Tools",
+"category": "Tools",
+"cost": 10.0,
+"weight": 3.0,
+"detail": "",
+"shops": [
+"artisan"
+],
+"tech": 0
+},
+{
+"name": "Pouch",
+"category": "Adventuring Gear",
+"cost": 0.5,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"general",
+"tailor"
+],
+"tech": 0
+},
+{
+"name": "Priest's Pack",
+"category": "Equipment Pack",
+"cost": 33.0,
+"weight": 29.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Quarterstaff",
+"category": "Weapon",
+"cost": 0.2,
+"weight": 4.0,
+"detail": "1d6 bludgeoning, Versatile (1d8); mastery: Topple",
+"shops": [
+"blacksmith",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Quiver",
+"category": "Adventuring Gear",
+"cost": 1.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"general"
+],
+"tech": 0
+},
+{
+"name": "Ram, Portable",
+"category": "Adventuring Gear",
+"cost": 4.0,
+"weight": 35.0,
+"detail": "",
+"shops": [
+"blacksmith",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Rapier",
+"category": "Weapon",
+"cost": 25.0,
+"weight": 2.0,
+"detail": "1d8 piercing, Finesse; mastery: Vex",
+"shops": [
+"blacksmith"
+],
+"tech": 1
+},
+{
+"name": "Rations",
+"category": "Adventuring Gear",
+"cost": 0.5,
+"weight": 2.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Ring Mail",
+"category": "Armor",
+"cost": 30.0,
+"weight": 40.0,
+"detail": "AC 14, Stealth disadvantage",
+"shops": [
+"armourer"
+],
+"tech": 1
+},
+{
+"name": "Robe",
+"category": "Adventuring Gear",
+"cost": 1.0,
+"weight": 4.0,
+"detail": "",
+"shops": [
+"general",
+"tailor",
+"temple"
+],
+"tech": 0
+},
+{
+"name": "Rope",
+"category": "Adventuring Gear",
+"cost": 1.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter",
+"shipwright",
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Rowboat",
+"category": "Waterborne Vehicle",
+"cost": 50.0,
+"weight": 100.0,
+"detail": "",
+"shops": [
+"shipwright"
+],
+"tech": 0
+},
+{
+"name": "Sack",
+"category": "Adventuring Gear",
+"cost": 0.01,
+"weight": 0.5,
+"detail": "",
+"shops": [
+"general",
+"tailor"
+],
+"tech": 0
+},
+{
+"name": "Saddle (Exotic)",
+"category": "Adventuring Gear",
+"cost": 60.0,
+"weight": 40.0,
+"detail": "",
+"shops": [
+"general",
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Saddle (Military)",
+"category": "Adventuring Gear",
+"cost": 20.0,
+"weight": 30.0,
+"detail": "",
+"shops": [
+"general",
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Saddle (Riding)",
+"category": "Adventuring Gear",
+"cost": 10.0,
+"weight": 25.0,
+"detail": "",
+"shops": [
+"general",
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Sailing Ship",
+"category": "Waterborne Vehicle",
+"cost": 10000.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"shipwright"
+],
+"tech": 1
+},
+{
+"name": "Scale Mail",
+"category": "Armor",
+"cost": 50.0,
+"weight": 45.0,
+"detail": "AC 14 + Dex modifier (max 2), Stealth disadvantage",
+"shops": [
+"armourer"
+],
+"tech": 0
+},
+{
+"name": "Scholar's Pack",
+"category": "Equipment Pack",
+"cost": 40.0,
+"weight": 22.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 1
+},
+{
+"name": "Scimitar",
+"category": "Weapon",
+"cost": 25.0,
+"weight": 3.0,
+"detail": "1d6 slashing, Finesse, Light; mastery: Nick",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Shield",
+"category": "Armor",
+"cost": 10.0,
+"weight": 6.0,
+"detail": "AC 2",
+"shops": [
+"armourer",
+"tanner"
+],
+"tech": 0
+},
+{
+"name": "Shortbow",
+"category": "Weapon",
+"cost": 25.0,
+"weight": 2.0,
+"detail": "1d6 piercing, Ammunition (Range 80/320; Arrow), Two-Handed; mastery: Vex",
+"shops": [
+"fletcher"
+],
+"tech": 0
+},
+{
+"name": "Shortsword",
+"category": "Weapon",
+"cost": 10.0,
+"weight": 2.0,
+"detail": "1d6 piercing, Finesse, Light; mastery: Vex",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Shovel",
+"category": "Adventuring Gear",
+"cost": 2.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"blacksmith",
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Sickle",
+"category": "Weapon",
+"cost": 1.0,
+"weight": 2.0,
+"detail": "1d4 slashing, Light; mastery: Nick",
+"shops": [
+"blacksmith",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Signal Whistle",
+"category": "Adventuring Gear",
+"cost": 0.05,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"fence",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Sled",
+"category": "Land Vehicle",
+"cost": 20.0,
+"weight": 300.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Sling",
+"category": "Weapon",
+"cost": 0.1,
+"weight": 0.0,
+"detail": "1d4 bludgeoning, Ammunition (Range 30/120; Bullet); mastery: Slow",
+"shops": [
+"fletcher",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Smith's Tools",
+"category": "Tools",
+"cost": 20.0,
+"weight": 8.0,
+"detail": "",
+"shops": [
+"armourer",
+"artisan",
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Spear",
+"category": "Weapon",
+"cost": 1.0,
+"weight": 3.0,
+"detail": "1d6 piercing, Thrown (Range 20/60), Versatile (1d8); mastery: Sap",
+"shops": [
+"blacksmith",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Spikes, Iron",
+"category": "Adventuring Gear",
+"cost": 1.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"blacksmith",
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Splint Armor",
+"category": "Armor",
+"cost": 200.0,
+"weight": 60.0,
+"detail": "AC 17, Str 15, Stealth disadvantage",
+"shops": [
+"armourer"
+],
+"tech": 1
+},
+{
+"name": "Spyglass",
+"category": "Adventuring Gear",
+"cost": 1000.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"curio",
+"general",
+"outfitter",
+"shipwright"
+],
+"tech": 1
+},
+{
+"name": "String",
+"category": "Adventuring Gear",
+"cost": 0.1,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"general"
+],
+"tech": 0
+},
+{
+"name": "Studded Leather Armor",
+"category": "Armor",
+"cost": 45.0,
+"weight": 13.0,
+"detail": "AC 12 + Dex modifier",
+"shops": [
+"armourer",
+"tanner"
+],
+"tech": 0
+},
+{
+"name": "Tent",
+"category": "Adventuring Gear",
+"cost": 2.0,
+"weight": 20.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Thieves' Tools",
+"category": "Tools",
+"cost": 25.0,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"artisan",
+"fence"
+],
+"tech": 0
+},
+{
+"name": "Tinderbox",
+"category": "Adventuring Gear",
+"cost": 0.5,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Tinker's Tools",
+"category": "Tools",
+"cost": 50.0,
+"weight": 10.0,
+"detail": "",
+"shops": [
+"artisan"
+],
+"tech": 1
+},
+{
+"name": "Torch",
+"category": "Weapon",
+"cost": 0.01,
+"weight": 1.0,
+"detail": "",
+"shops": [
+"general"
+],
+"tech": 0
+},
+{
+"name": "Trident",
+"category": "Weapon",
+"cost": 5.0,
+"weight": 4.0,
+"detail": "1d8 piercing, Thrown (Range 20/60), Versatile (1d10); mastery: Topple",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Vial",
+"category": "Adventuring Gear",
+"cost": 1.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"alchemist",
+"arcane",
+"general"
+],
+"tech": 0
+},
+{
+"name": "Wagon",
+"category": "Land Vehicle",
+"cost": 35.0,
+"weight": 400.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 0
+},
+{
+"name": "War Pick",
+"category": "Weapon",
+"cost": 5.0,
+"weight": 2.0,
+"detail": "1d8 piercing, Versatile (1d10); mastery: Sap",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Warhammer",
+"category": "Weapon",
+"cost": 15.0,
+"weight": 5.0,
+"detail": "1d8 bludgeoning, Versatile (1d10); mastery: Push",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Warhorse",
+"category": "Mount",
+"cost": 400.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"stables"
+],
+"tech": 0
+},
+{
+"name": "Warship",
+"category": "Waterborne Vehicle",
+"cost": 25000.0,
+"weight": 0.0,
+"detail": "",
+"shops": [
+"shipwright"
+],
+"tech": 1
+},
+{
+"name": "Waterskin",
+"category": "Adventuring Gear",
+"cost": 0.2,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"general",
+"outfitter"
+],
+"tech": 0
+},
+{
+"name": "Weaver's Tools",
+"category": "Tools",
+"cost": 1.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"artisan",
+"tailor",
+"tanner"
+],
+"tech": 0
+},
+{
+"name": "Whip",
+"category": "Weapon",
+"cost": 2.0,
+"weight": 3.0,
+"detail": "1d4 slashing, Finesse, Reach; mastery: Slow",
+"shops": [
+"blacksmith"
+],
+"tech": 0
+},
+{
+"name": "Woodcarver's Tools",
+"category": "Tools",
+"cost": 1.0,
+"weight": 5.0,
+"detail": "",
+"shops": [
+"artisan"
+],
+"tech": 0
+}
+]

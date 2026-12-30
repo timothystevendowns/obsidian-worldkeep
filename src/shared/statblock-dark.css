@@ -1,0 +1,9 @@
+/* The stat block on a dark page: the same card in quiet grays and greens, with a single thin frame. Goes after statblock.css. */
+.sb { --sb-red: #9dbfae; --sb-rule: #4f6b5d; --sb-ink: #dddddd; --sb-strong: #ffffff; --sb-grey: #b4b4b4;
+  --sb-edge: #2e2e2e; --sb-edge-line: #383838; --sb-paper: #2e2e2e;
+  --sb-phys: #2e322f; --sb-phys2: #292c2a; --sb-ment: #2e322f; --sb-ment2: #292c2a;
+  padding: 0; border-radius: 8px; box-shadow: none; }
+.sb-in { border: 0; border-radius: 8px; }
+.sb-name, .sb-h { color: var(--sb-ink); }
+.sb-name { border-bottom-width: 1px; }
+.sb-h { font-size: 1.2em; font-weight: 700; }

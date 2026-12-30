@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Distant Sun</title>
+<meta name="starts" content="on">
+<!-- A layer for Worldkeep's globe: a little sun, as far off as the stars. It stands where the light of the Day and Night layer comes from, so it is seen from the night side, and sets behind the edge of the world. -->
+<script type="x-shader/x-fragment">
+// How big it is: 1 is a little wider than a city's name is high.
+const float SIZE = 1.;
+vec3 sun() { float l = -2.0595 - turn * 6.2831853, h = .2618; return vec3(cos(h) * sin(l), sin(h), cos(h) * cos(l)); }
+vec4 sky(vec2 q, float over, float time) {
+  vec3 v = turned(sun());
+  // Seen from the day side, it is behind the viewer.
+  if (v.z > -.2) return vec4(0.);
+  // It moves over the sky as the stars do, whatever the zoom.
+  float wide = max(c.x, c.y) * 1.24, size = .0125 * SIZE * wide / R;
+  vec2 at_ = v.xy / -v.z * wide / R, d = (q - at_) / size;
+  float r = length(d), near = smoothstep(-.2, -.45, v.z);
+  // How much of it is clear of the edge of the world.
+  float out_ = smoothstep(1. - size, 1. + size, length(at_));
+  if (over > .5) {
+    // Its glare falls over the edge of the world as it rises and sets.
+    float glare = .55 * exp(-r * .42) + .10 * exp(-r * .11);
+    return vec4(1., .86, .62, glare * out_ * near);
+  }
+  float disc = 1. - smoothstep(.86, 1.06, r), a = atan(d.y, d.x);
+  float rays = .5 + .5 * ns(vec3(cos(a) * 3., sin(a) * 3., time * .06)), halo = .85 * exp(-max(0., r - 1.) * .95) + .28 * rays * exp(-max(0., r - 1.) * .2);
+  vec3 colour = mix(vec3(1., .72, .38), vec3(1., .97, .88), max(disc, exp(-max(0., r - 1.) * .8)));
+  return vec4(colour, clamp(max(disc, halo), 0., 1.) * near);
+}
+</script>

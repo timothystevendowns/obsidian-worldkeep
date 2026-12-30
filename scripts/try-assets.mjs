@@ -1,0 +1,23 @@
+// Moves the maps, layers and tokens of an older version into Worldkeep's own folder, and back.
+// node --experimental-websocket scripts/try-assets.mjs <copy of a vault> <folder for the pictures>
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { trial } from './obsidian.mjs';
+await trial(async ({ js, until, wait, shot, check, vault }) => {
+  const P = `app.plugins.plugins['worldkeep']`, all = d => existsSync(join(vault, d)) ? readdirSync(join(vault, d), { recursive: true }).filter(f => /\.[a-z]+$/i.test(f) && !/(^|\/)\./.test(f)).sort() : [];
+  const OLD = ['Admin/Images/Maps/Globe Layers', 'Admin/Images/Maps/Globe Web', 'Admin/Images/Tokens', 'Admin/Images/Maps'], NEW = ['Worldkeep/Map Layers', 'Worldkeep/Website', 'Worldkeep/Tokens', 'Worldkeep/Maps'], count = l => l.map(d => all(d).length).join(' ');
+  const press = t => js(`(()=>{const b=[...document.querySelectorAll('.notice button')].find(b=>b.textContent===${JSON.stringify(t)});if(!b)throw new Error('no ${t}');b.click()})()`), globe = `(async()=>{const s=await ${P}.world.state(),g=await s.globe();return JSON.stringify({map:s.setup.map,pics:g.pictures,layers:g.layers.map(l=>[l.n,l.e,l.l.length]),pins:g.pins.length})})()`;
+  const links = `(()=>{let n=0;for(const [p,l] of Object.entries(app.metadataCache.unresolvedLinks))for(const k of Object.keys(l))if(/\\.(png|jpe?g|webp|svg)$/i.test(k))n+=l[k];return n})()`;
+  await until(`[...document.querySelectorAll('.notice button')].some(b=>b.textContent==='Move them')`); await shot('offer'); const before = { count: count(OLD), globe: JSON.parse(await js(globe)), links: await js(links), kept: readFileSync(join(vault, '.obsidian/plugins/worldkeep/data.json'), 'utf8') };
+  console.log('note ', before.count, JSON.stringify(before.globe).slice(0, 500), 'missing pictures', before.links); check('it works before the move', before.globe.pins > 100 && before.globe.pics.every(p => p.startsWith('Admin/')));
+  await js(`window.__made=[];app.vault.on('create',f=>__made.push(f.path));app.vault.on('modify',f=>__made.push(f.path));1`); const t = Date.now(); await press('Move them'); await until(`[...document.querySelectorAll('.notice')].some(n=>/are in the Worldkeep folder/.test(n.textContent))`, 90); console.log('note  moved in', ((Date.now() - t) / 1000).toFixed(1), 's'); await shot('moved');
+  await press('Undo'); await until(`[...document.querySelectorAll('.notice')].some(n=>/back where they were/.test(n.textContent))`, 60); check('it can be undone: ' + count(OLD), count(OLD) === before.count && !NEW.some(d => all(d).length)); check('and the globe is as it was', JSON.stringify(JSON.parse(await js(globe))) === JSON.stringify(before.globe));
+  await js(`app.commands.executeCommandById('worldkeep:move-assets');document.querySelectorAll('.notice').forEach(n=>n.remove());1`); await until(`[...document.querySelectorAll('.notice')].some(n=>/are in the Worldkeep folder/.test(n.textContent))`, 60); await wait(1);
+  const n = NEW.map(d => all(d).length), o = before.count.split(' ').map(Number); check(`every file moved: ${n.join(' ')}`, n[0] === o[0] && n[1] === o[1] && n[2] === o[2] && n[3] === o[3] - o[0] - o[1]); check('nothing is left behind', all(OLD[3]).length === 0 && all(OLD[2]).length === 0);
+  await wait(3); const after = JSON.parse(await js(globe)); check('the globe is the same, from the new folder', JSON.stringify(after.layers) === JSON.stringify(before.globe.layers) && after.pins === before.globe.pins && after.pics.every(p => p.startsWith('Worldkeep/Website/')) && after.map.startsWith('Worldkeep/Maps/'));
+  check('no picture went missing from a note: ' + await js(links), await js(links) === before.links); const made = (await js('window.__made')); console.log('note  written', JSON.stringify(made).slice(0, 700)); check('the pictures are not made again', !made.some(p => /Image - Globe/.test(p)));
+  const block = await js(`(async()=>{for(const f of app.vault.getMarkdownFiles()){const t=await app.vault.read(f),m=t.match(/\`\`\`wb-map\\n(.*)/);if(m)return [m[1],!!app.metadataCache.getFirstLinkpathDest(m[1].trim(),f.path)]}})()`); console.log('note ', JSON.stringify(block)); check('a map in a note still finds its picture', !block || block[1]);
+  await js(`app.commands.executeCommandById('worldkeep:open-globe');1`); await wait(6); await shot('globe'); await js(`app.commands.executeCommandById('worldkeep:open-beasts');1`); await wait(2); await shot('beasts');
+  check('it isn’t offered any more', await js(`!${P}.app.commands.commands['worldkeep:move-assets'].checkCallback(true)`));
+  await until(`!!${P}`);
+});
