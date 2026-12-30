@@ -37,6 +37,16 @@ Don't need all of it? Turn off what you don't use in the settings. Your notes st
   <img src="pictures/travels.gif" alt="Characters travelling across a map in Worldkeep, leaving coloured trails, as the days play on the timeline." width="720">
 </p>
 
+<p align="center">
+  <img src="pictures/calendars.png" alt="A timeline of thousands of years in Worldkeep, with events above the line and coloured bars for the ages below it." width="720">
+  <br><em>Your whole history on one line, across more than one calendar.</em>
+</p>
+
+<p align="center">
+  <img src="pictures/statistics.png" alt="A bar chart in Worldkeep of the XP each character earned, coloured by year." width="720">
+  <br><em>The XP everyone has earned, year by year.</em>
+</p>
+
 ### Install it
 
 Worldkeep isn't in Obsidian's list of community plugins yet, so for now it goes in by hand:
