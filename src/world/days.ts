@@ -6,7 +6,7 @@ import { setting } from './place';
 
 /** A calendar being changed. `was` is which calendar, or which of its months, it was before, if it was there. */
 export type Edited = Omit<Calendar, 'months'> & { was?: number; months: { name: string; days: number; was?: number }[] };
-export const edited = (): Edited[] => calendars().map((c, was) => ({ name: c.name, year: c.year, date: c.date, note: c.note, was, months: c.months.map((m, was) => ({ ...m, was })), ...(c.starts ? { starts: { on: [...c.starts.on], as: [...c.starts.as] } as Calendar['starts'] } : {}) }));
+export const edited = (): Edited[] => calendars().map((c, was) => ({ name: c.name, year: c.year, date: c.date, note: c.note, was, months: c.months.map((m, was) => ({ ...m, was })), ...(c.starts ? { starts: { on: [...c.starts.on], as: [...c.starts.as] } } : {}) }));
 export const bare = (l: Edited[]): Calendar[] => l.map((c, i) => ({ name: c.name.trim(), year: c.year.trim(), date: c.date, note: c.note, months: c.months.map(m => ({ name: m.name.trim(), days: m.days })), ...(i && c.starts ? { starts: c.starts } : {}) }));
 
 const some = (l: string[], many: string, one: string): string => `${l.length === 1 ? `${last(l[0]!)} ${one}` : `${l.length.toLocaleString('en')} notes, such as ${last(l[0]!)}, ${many}`}`;

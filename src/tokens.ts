@@ -13,7 +13,7 @@ import { deeper, pair } from './world/palette';
 const listed = (app: App): string[] => tokenFiles(app.vault.getFolderByPath(TOKENS)?.children.flatMap(f => f instanceof TFile ? [f.path] : []) ?? []);
 const KINDS: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' };
 async function add(app: App, name: string, ending: string, data: ArrayBuffer): Promise<string> { const file = freeToken(name, ending, listed(app)); await folder(app, TOKENS); await app.vault.createBinary(`${TOKENS}/${file}`, data); return file; }
-export function choosePictures(many: boolean, take: (f: File[]) => void): void { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = many; i.onchange = () => take([...i.files ?? []]); i.click(); }
+export function choosePictures(many: boolean, take: (f: File[]) => void): void { const i = createEl('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = many; i.onchange = () => take([...i.files ?? []]); i.click(); }
 
 /** One token's picture with its name below. */
 function tile(app: App, at: HTMLElement, file: string): HTMLElement {

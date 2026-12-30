@@ -37,7 +37,7 @@ export function shader(app: App): (setup: Setup) => Promise<(pins: Pin[]) => voi
     if (!path) return () => {};
     const stamp = app.vault.getFileByPath(path)?.stat.mtime ?? 0; let one = known.get(path);
     if (one?.stamp !== stamp) { one = { stamp, picture: open(app, path, 4000) }; known.set(path, one); }
-    const p = await one!.picture; if (!p) return () => {};
+    const p = await one.picture; if (!p) return () => {};
     return pins => {
       for (const q of pins) {
         if (q.t || q.c || q.k !== 2 && q.k !== 5) continue;

@@ -19,7 +19,7 @@ export interface Now { index: Index; setup: Setup; pins: Pin[] }
 
 export class Vault {
   readonly root: string; private known = new Map<string, { stamp: string; text: string }>(); private done: { notes: Change[]; /** Pictures that were brought in, and how big they were. */ added?: [string, number][] }[] = [];
-  constructor(at: string) { if (!at || !existsSync(at) || !statSync(at).isDirectory()) throw new Problem(`There is no folder at “${at}”. Give the folder of the vault.`); this.root = realpathSync(resolve(at)); if (!existsSync(join(this.root, '.obsidian')) && !readdirSync(this.root, { withFileTypes: true }).some(d => d.isDirectory() && d.name.startsWith('.') && existsSync(join(this.root, d.name, 'app.json')))) throw new Problem(`“${at}” isn’t an Obsidian vault. Give the folder that Obsidian opens.`); }
+  constructor(at: string) { if (!at || !existsSync(at) || !statSync(at).isDirectory()) throw new Problem(`There is no folder at “${at}”. Give the folder of the vault.`); this.root = realpathSync(resolve(at)); if (!readdirSync(this.root, { withFileTypes: true }).some(d => d.isDirectory() && d.name.startsWith('.') && ['app.json', 'workspace.json', 'community-plugins.json', 'plugins'].some(f => existsSync(join(this.root, d.name, f))))) throw new Problem(`“${at}” isn’t an Obsidian vault. Give the folder that Obsidian opens.`); }
 
   private text(path: string): string | undefined { const f = join(this.root, path); return existsSync(f) ? readFileSync(f, 'utf8') : undefined; }
   /** What is in it now. A note is only read again if it changed. */

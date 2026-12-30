@@ -14,7 +14,6 @@ import { MOON, WORLD, look, orderOf } from './world/kinds';
 import { Problem, last } from './world/index';
 import { LAYERS } from './world/assets';
 import { layerFor, layersIn, readLayer } from './world/layers';
-import { load as loadTimeline } from './world/timeline';
 import { Ask, ask } from './world/paths';
 import { PINS, Pin as Filed, Place, gone, naming, pinnedAt, read, without, write } from './world/pins';
 import { Facts, Way, facts, worldNote } from './world/place';

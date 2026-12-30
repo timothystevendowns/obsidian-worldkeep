@@ -55,13 +55,11 @@ Don't need all of it? Turn off what you don't use in the settings. Your notes st
 
 ### Install it
 
-Worldkeep isn't in Obsidian's list of community plugins yet, so for now it goes in by hand:
+1. In Obsidian, go to **Settings → Community plugins**. Turn community plugins on if they're off.
+2. Click **Browse**, search for **Worldkeep** and click **Install**.
+3. Click **Enable**.
 
-1. [Download Worldkeep](https://github.com/timothystevendowns/obsidian-worldkeep/releases/latest/download/worldkeep.zip) and unzip it. You get a folder called `worldkeep`.
-2. In Obsidian, go to **Settings → Community plugins**. Turn community plugins on if they're off, then click the little folder next to **Installed plugins**. Move the `worldkeep` folder in there.
-3. Restart Obsidian, go back to **Community plugins** and turn on Worldkeep.
-
-To update it later, do the same again and replace the folder's three files.
+Obsidian tells you there when a new version is out. You can also see [Worldkeep's page](https://community.obsidian.md/plugins/worldkeep) on Obsidian's website.
 
 Worldkeep is used on a Mac with a recent version of Obsidian. It hasn't been tried much on Windows, Linux or phones yet.
 
@@ -95,8 +93,10 @@ There is no AI inside Worldkeep. But you can connect your own, such as Claude or
 
 - Worldkeep has no account, no ads and no tracking, and sends your notes nowhere.
 - It only opens other websites when you click a link, such as the one to Inkarnate.
-- If you connect an AI, whatever it reads in your vault goes to the company that runs it. It can also bring in pictures from your computer when you ask it to.
-- The ChatGPT button looks for Node.js on your computer, and puts a few files in your home folder, outside your vault, so that ChatGPT can find Worldkeep. Nothing happens there unless you click it.
+- Obsidian's review says that Worldkeep can use files outside your vault and run other programs. That is only for connecting an AI, and none of it happens unless you set one up:
+  - Whatever the AI reads in your vault goes to the company that runs it.
+  - When you ask it to, the AI can bring in a picture from your computer.
+  - The ChatGPT button looks for Node.js on your computer, and puts a few files in your home folder, outside your vault, so that ChatGPT can find Worldkeep.
 
 ### Something not right?
 

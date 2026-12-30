@@ -25,7 +25,7 @@ export function pair(pixels: ArrayLike<number>, side: number): [string, string] 
   const mids: Lab[] = [[...all].sort((a, b) => strong(b.c) - strong(a.c))[Math.floor(all.length / 50)]!.c]; while (mids.length < 9) { let best = all[0]!.c, far = -1; for (const { c, w } of all) { const f = Math.min(...mids.map(m => apart(m, c))) * w; if (f > far) { far = f; best = c; } } if (far < 0.03) break; mids.push(best); }
   let size: number[] = []; for (let n = 0; n < 12; n++) {
     const sum = mids.map(() => [0, 0, 0, 0]); for (const { c, w } of all) { let k = 0, near = Infinity; mids.forEach((m, i) => { const f = apart(m, c); if (f < near) { near = f; k = i; } }); const s = sum[k]!; s[0]! += c[0] * w; s[1]! += c[1] * w; s[2]! += c[2] * w; s[3]! += w; }
-    sum.forEach((s, i) => { if (s[3]) mids[i] = [s[0]! / s[3]!, s[1]! / s[3]!, s[2]! / s[3]!]; }); size = sum.map(s => s[3]!);
+    sum.forEach((s, i) => { if (s[3]) mids[i] = [s[0]! / s[3], s[1]! / s[3], s[2]! / s[3]]; }); size = sum.map(s => s[3]!);
   }
   const whole = size.reduce((a, b) => a + b, 0), found = mids.map((c, i) => ({ c, part: size[i]! / whole })).filter(f => f.part > 0.012);
   // Strong colours stand for a picture better than its greys and browns, and very dark or pale ones say little.

@@ -24,7 +24,7 @@ type Fresh = Map<string, File>;
 export const FRESH = 'new file ';
 /** What is asked about a character, with what is turned on. */
 const asked = (on: On): Field[] => ALL.filter(f => f === 'places' ? on.world : f === 'factions' || f === 'religions' ? on.factions : f === 'campaigns' || f === 'players' ? on.sessions : true);
-const clone = (p: Person): Person => ({ ...copy({ ...p, born: null, died: null }), born: { ...p.born }, died: { ...p.died } }) as Person;
+const clone = (p: Person): Person => ({ ...copy({ ...p, born: null, died: null }), born: { ...p.born }, died: { ...p.died } });
 export const ended = (f: File): string => f.name.match(/\.([a-z0-9]+)$/i)?.[1]!.toLowerCase() ?? '';
 
 export class CharactersView extends Panes {
@@ -135,7 +135,7 @@ function sheetRow(app: App, at: HTMLElement, sheets: Paper[], path: string, chan
   new ButtonComponent(bar).setButtonText('Add a file').setTooltip('A PDF, a picture or anything else, kept just as it is').onClick(() => chooseFiles(f => { const fresh: Fresh = new Map(), more = f.filter(f => ended(f) !== 'md').map((f): Paper => { const k = FRESH + n++; fresh.set(k, f); return { name: f.name, file: k }; }); if (more.length) change([...sheets, ...more], fresh); }));
   new ButtonComponent(bar).setButtonText('Add a link').setTooltip('A sheet on D&D Beyond, Roll20 or any other site').onClick(() => new LinkCard(app, l => change([...sheets, l], new Map())).open());
 }
-function chooseFiles(take: (f: File[]) => void): void { const i = document.createElement('input'); i.type = 'file'; i.multiple = true; i.onchange = () => take([...i.files ?? []]); i.click(); }
+function chooseFiles(take: (f: File[]) => void): void { const i = createEl('input'); i.type = 'file'; i.multiple = true; i.onchange = () => take([...i.files ?? []]); i.click(); }
 
 /** The stat blocks from the Bestiary that a character uses. */
 function beastRow(at: HTMLElement, have: string[], state: State, change: (now: string[]) => void, open?: (path: string) => void): void {

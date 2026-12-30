@@ -84,7 +84,7 @@ export function lives(index: Index): Lives {
   const out: Lives = new Map();
   for (const [note, { n: day }] of index.days) for (const l of Movement.split(index.text(note), 'Span').lines) {
     const s = Movement.life(l, day, index); if (!s) continue; const o = out.get(s.whom) ?? {}, k = s.life === 'dies' ? 'died' : 'born'; out.set(s.whom, o);
-    if (!o[k] || k === 'born' && day < o[k]!.day) o[k] = { note, day, at: s.at };
+    if (!o[k] || k === 'born' && day < o[k].day) o[k] = { note, day, at: s.at };
   }
   return out;
 }

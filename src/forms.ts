@@ -7,7 +7,6 @@ import { Goes, ORDER, PARTS, Part, Plan, Row, SAYS, Says, blankRow, label, lineO
 import { Index, body, last } from './world/index';
 import { WAYS, Way } from './world/movement';
 import { Place, places, wrong as wrongName } from './world/pins';
-import { wrong as wrongPlace } from './world/place';
 import type { State } from './world';
 
 /** Obsidian would take a day such as 1068-02-30 for a real date that is wrong, so it is told that these are words. */

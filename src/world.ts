@@ -63,7 +63,7 @@ export class World extends Component {
   /** The vault as it is now. It is only read again if something changed. */
   state(): Promise<State> {
     if (this.known?.version !== this.version) { const known = { version: this.version, state: this.read() }; this.known = known; known.state.catch(() => { if (this.known === known) this.known = undefined; }); }
-    return this.known!.state;
+    return this.known.state;
   }
   private async read(): Promise<State> {
     const files: string[] = [], texts = new Map<string, string>(), old = this.texts, now: typeof old = new Map(), stamp = (f: TFile) => `${f.stat.mtime} ${f.stat.size}`;

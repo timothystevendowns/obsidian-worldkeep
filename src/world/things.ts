@@ -45,7 +45,7 @@ export const things = (sort: Sort, index: Index): Thing[] => index.labelled(sort
 export function rewritten(sort: Sort, text: string, was: Thing, now: Thing, index?: Index): string {
   let t = was.path ? text : setting('type', SORTS[sort].label, text); const kind = now.kind.trim(), differ = (k: Belongs | 'aliases') => JSON.stringify(was[k]) !== JSON.stringify(now[k]);
   if (kind !== was.kind) t = setting('kind', /^[\p{L}\p{N}][\p{L}\p{N} '’-]*$/u.test(kind) ? kind : kind && quote(kind), t);
-  for (const k of ['start', 'end'] as const) if (index && now[k] !== was[k]) t = setting(k, now[k] == null ? '' : `"[[${linkTo(WorldDate.of(now[k]!), index)}]]"`, t).replace(now[k] == null ? new RegExp(`(\\n)${k}:[ \\t]*\\n`) : /$^/, '$1');
+  for (const k of ['start', 'end'] as const) if (index && now[k] !== was[k]) t = setting(k, now[k] == null ? '' : `"[[${linkTo(WorldDate.of(now[k]), index)}]]"`, t).replace(now[k] == null ? new RegExp(`(\\n)${k}:[ \\t]*\\n`) : /$^/, '$1');
   if (differ('owners') || differ('factions') || differ('places') || differ('campaigns') || differ('aliases')) {
     const doc = new NoteDoc(t); if (differ('aliases')) doc.setList('aliases', now.aliases);
     for (const k of Object.keys(BELONGS) as Belongs[]) if (differ(k)) { for (const other of BELONGS[k].slice(1)) if (doc.value(other) != null) { doc.setList(other, []); doc.front = doc.front.filter(f => f.key !== other); } doc.setList(BELONGS[k][0], now[k].map(v => isWords(v) ? v.slice(1) : `[[${v}]]`)); if (!now[k].length) doc.front = doc.front.filter(f => f.key !== BELONGS[k][0]); }

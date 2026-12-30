@@ -6,7 +6,7 @@ import { addToChatGPT } from './ai/chatgpt';
 import { addOn, settings } from './ai/packs';
 
 function handOut(name: string, bytes: Uint8Array): void {
-  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/octet-stream' })); a.href = url; a.download = name; a.click(); window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  const a = createEl('a'), url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/octet-stream' })); a.href = url; a.download = name; a.click(); window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 /** Three buttons, and below them what to do next once one is clicked. `folder` is the plugin's own. */
 export function connectButtons(app: App, at: HTMLElement, version: string, folder: string): void {

@@ -32,5 +32,6 @@ The globe and timeline from the World Builder Mac app, inside Obsidian, read liv
 - `pour` puts written HTML on the page there, without anything in it that could run. Don't use `innerHTML`.
 - `npm run build` checks the code and makes `dist`, the three files for a vault's `.obsidian/plugins/worldkeep` folder.
 - `npm test` runs the quick tests.
+- To release, put the version in `manifest.json`, `package.json`, `package-lock.json` and `versions.json`, and push a tag of the same name whose message says what is new: `git tag -a 1.2.3 -m "- What is new"`. GitHub builds it, stamps the files as made from this code and releases them.
 - `npm run try:edits`, `try:maps`, `try:sessions`, `try:campaigns`, `try:bars`, `try:beasts`, `try:characters`, `try:colours`, `try:things`, `try:features`, `try:places`, `try:days`, `try:events`, `try:filters`, `try:plan`, `try:calendars`, `try:years` (an empty folder too), `try:world`, `try:flat`, `try:new` (give it an empty folder) and `try:website` each try one part in the same way.
 - `npm run try <copy of a vault> <folder> [the Mac app's globe data]` opens a second, separate Obsidian on a **copy** of a vault, checks both views and every kind of edit and its undo, and saves pictures. It clears the copy's other plugins.

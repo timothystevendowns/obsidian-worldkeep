@@ -438,6 +438,7 @@ button.wb-token-new { height: auto; background: none; box-shadow: none; }
 .is-off { opacity: .45; }
 
 /* The three ways to connect an AI, on the settings page. */
+.wb-ways-head { flex-wrap: wrap; } .wb-ways-box { flex: 1 0 100%; }
 .wb-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 8px; }
 .wb-ways button { width: 100%; height: auto; margin: 0; padding: 10px 6px; gap: 8px; justify-content: center; }
 .wb-ways button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--interactive-accent); }

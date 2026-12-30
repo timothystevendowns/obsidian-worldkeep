@@ -71,11 +71,11 @@ export function blank(trade: Trade, town = 'Town'): Made {
 /** The everyday goods and the magic items that fit a shop. */
 export function fitting(m: Made): { goods: typeof goods; magic: typeof magicItems } {
   const k = shopKind(m.style), town = at(TOWNS, m.town), tech = at(TECH, m.tech), dearest = [60, 250, 2000, 15000, 40000][town]!, rarest = [1, 1, 2, 3, 4][town]!;
-  return { goods: goods.filter(g => (g.shops as string[]).includes(k.id) && g.tech <= tech && g.cost <= dearest), magic: magicItems.filter(i => k.sorts.includes(i.category) && (!k.words.length || k.words.some(w => i.name.includes(w))) && i.rarity <= rarest && (tech === 2 || !/Musket|Pistol/.test(i.name))) };
+  return { goods: goods.filter(g => (g.shops).includes(k.id) && g.tech <= tech && g.cost <= dearest), magic: magicItems.filter(i => k.sorts.includes(i.category) && (!k.words.length || k.words.some(w => i.name.includes(w))) && i.rarity <= rarest && (tech === 2 || !/Musket|Pistol/.test(i.name))) };
 }
 function ware(g: typeof goods[number], m: Made): Row {
   const vehicle = ['Mount', 'Land Vehicle', 'Waterborne Vehicle'].includes(g.category), [a, b] = vehicle ? (g.cost > 1000 ? [1, 1] : [1, 3]) : g.cost < 1 ? [6, 20] : g.cost < 10 ? [2, 8] : g.cost < 100 ? [1, 4] : [1, 2];
-  return row(g.name, g.category, roundPrice(g.cost * m.markup * between(0.95, 1.05)), g.detail, Math.max(1, Math.round(whole(a!, b!) * [0.5, 0.75, 1, 1.4, 1.8][at(TOWNS, m.town)]!)));
+  return row(g.name, g.category, roundPrice(g.cost * m.markup * between(0.95, 1.05)), g.detail, Math.max(1, Math.round(whole(a, b) * [0.5, 0.75, 1, 1.4, 1.8][at(TOWNS, m.town)]!)));
 }
 function treasure(m: Made, pool: typeof magicItems): typeof magicItems[number] | undefined {
   if (!pool.length) return undefined; const weights = [[50, 40, 10, 0, 0], [50, 40, 10, 0, 0], [30, 40, 22, 7, 1], [15, 32, 32, 16, 5]][at(MAGIC, m.magical)]!, there = weights.map((w, r) => ({ w, r })).filter(x => x.w && pool.some(i => i.rarity === x.r)); let r = Math.min(...pool.map(i => i.rarity));

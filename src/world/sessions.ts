@@ -142,7 +142,7 @@ export function refreshed(index: Index, put?: Noted): Change[] {
   const texts = new Map<string, string>(), read = (p: string) => texts.get(p) ?? index.text(p);
   if (put) texts.set(put.path, write(put.session, index.text(put.path)));
   const notes = [...new Set([...index.sessions, ...(put ? [put.path] : [])])].flatMap(path => { const s = parse(read(path)); return s ? [{ path, session: s }] : []; }).sort(inOrder);
-  const p = played(index), fresh = missing(notes.map(n => n.session), index), all = [...p.records, ...fresh.map(c => { const n = last(c.path).replace(/\.md$/, ''), goal = n.startsWith('Goal - '), k = kindOf({ goal }), xp = new NoteDoc(c.after!).value('xp'); return { kind: k, name: n.slice(noteName(k, '').length), path: c.path.slice(0, -3), xp: xp ? +xp : undefined, links: [] }; })];
+  const p = played(index), fresh = missing(notes.map(n => n.session), index), all = [...p.records, ...fresh.map(c => { const n = last(c.path).replace(/\.md$/, ''), goal = n.startsWith('Goal - '), k = kindOf({ goal }), xp = new NoteDoc(c.after).value('xp'); return { kind: k, name: n.slice(noteName(k, '').length), path: c.path.slice(0, -3), xp: xp ? +xp : undefined, links: [] }; })];
   for (const n of notes) {
     const s = n.session = priced(n.session, all);
     s.linked = s.characters.filter(c => p.cast.some(m => m.name === c)); for (const c of s.linked) if (s.players[c] == null) { const who = playerOf(p, c); if (who) s.players[c] = who; }

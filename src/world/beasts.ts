@@ -118,7 +118,7 @@ export function withXP(text: string, xp: number, kind: Kind): string {
 /** Replaces one of the note's stat blocks, or adds one. Changing the XP on the first changes what the monster is worth. */
 export function withBlock(text: string, b: Block, index?: number): string {
   const doc = new NoteDoc(text), xp = xpIn(doc); let parts = chunks((doc.section('Stat Block') ?? '').replace(/^\n+|\n+$/g, '')), old: Block | undefined; const at = parts.flatMap((c, i) => isBlock(c) ? [i] : []);
-  if (index != null && at[index] != null) { old = read(parts[at[index]!]!); parts[at[index]!] = html(b); } else parts = [...parts.filter(c => c && !c.startsWith('![[Image - Stat Block')), html(b)];
+  if (index != null && at[index] != null) { old = read(parts[at[index]]!); parts[at[index]] = html(b); } else parts = [...parts.filter(c => c && !c.startsWith('![[Image - Stat Block')), html(b)];
   const body = parts.join('\n\n') + '\n';
   if (doc.section('Stat Block') != null) doc.setAtEnd('Stat Block', body);
   else {

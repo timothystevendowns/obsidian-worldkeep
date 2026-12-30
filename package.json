@@ -45,6 +45,7 @@
     "try:looks": "node --experimental-websocket scripts/try-looks.mjs",
     "try:players": "node --experimental-websocket scripts/try-players.mjs",
     "try:carry": "node --experimental-websocket scripts/try-carry.mjs",
+    "try:settings": "node --experimental-websocket scripts/try-settings.mjs",
     "try:ai": "node --experimental-websocket scripts/try-ai.mjs",
     "try:pinning": "node --experimental-websocket scripts/try-pinning.mjs",
     "try:moons": "node --experimental-websocket scripts/try-moons.mjs",

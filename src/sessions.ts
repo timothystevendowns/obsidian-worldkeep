@@ -222,7 +222,7 @@ export class SessionsView extends Panes {
 
   private renew(): Promise<void> { return this.run(() => renewed(this.app, this.world)); }
   private importCSV(): void {
-    const box = document.createElement('input'); box.type = 'file'; box.accept = '.csv,text/csv';
+    const box = createEl('input'); box.type = 'file'; box.accept = '.csv,text/csv';
     box.onchange = () => { const f = box.files?.[0]; if (f) void this.run(async () => {
       const i = imported(await f.text(), (await this.world.state()).index), skipped = i.skipped ? ` Skipped ${i.skipped} already here.` : '', what = `${i.added} ${i.added === 1 ? 'session' : 'sessions'}.${skipped}`; return i.added ? { text: `Imported ${what}`, undo: await apply(this.app, i.changes, 'The imported sessions are gone again.') } : { text: `Nothing new to import.${skipped}` };
     }); }; box.click();

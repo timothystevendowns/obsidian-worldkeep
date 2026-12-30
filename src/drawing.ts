@@ -14,7 +14,7 @@ const LOOKS: Record<Land, { name: string; colour: string; seed: number }> = { gr
 /** The order they are offered in. Swamp, hills and wasteland no longer are, but a map that has some still opens. */
 const OFFERED: Land[] = ['grass', 'desert', 'snow'];
 const SEA = '#3f7fb8', TILE = 768;
-const canvas = (w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return [c, c.getContext('2d')!]; };
+const canvas = (w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] => { const c = createEl('canvas'); c.width = Math.round(w); c.height = Math.round(h); return [c, c.getContext('2d')!]; };
 
 /** Bumps that repeat at the edges of a tile, from 0 to 1. */
 function bumps(n: number, seed: number): Float32Array {
@@ -99,7 +99,7 @@ class Sheet {
   replay(d: Drawing): void { this.clear(); for (const s of d.strokes) this.put(s, s.b == null ? undefined : d.brushes[s.b]); }
   /** Where there is land, as a small picture of it to look places up in. */
   private dry(): (x: number, y: number) => boolean {
-    const { w, h } = this, a = Math.min(1, 512 / h), mw = Math.round(w * a), mh = Math.round(h * a), round = this.wide && this.z === 1, c = document.createElement('canvas'); c.width = mw; c.height = mh; const g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(this.all.canvas, 0, 0, mw, mh); const m = g.getImageData(0, 0, mw, mh).data;
+    const { w, h } = this, a = Math.min(1, 512 / h), mw = Math.round(w * a), mh = Math.round(h * a), round = this.wide && this.z === 1, c = createEl('canvas'); c.width = mw; c.height = mh; const g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(this.all.canvas, 0, 0, mw, mh); const m = g.getImageData(0, 0, mw, mh).data;
     return (x, y) => { let i = Math.floor(x * mh); const j = Math.max(0, Math.min(mh - 1, Math.floor(y * mh))); i = round ? (i + mw) % mw : Math.max(0, Math.min(mw - 1, i)); return m[(j * mw + i) * 4 + 3]! > 110; };
   }
   /** Whether a stamp can stand somewhere: on land with all of it, as the coast would cut it in two. Places are in parts of what is seen. */
@@ -239,7 +239,7 @@ export class DrawCard extends Card {
   protected async save(): Promise<void> {
     await planted();
     const s = new Sheet(this.now.wide, this.now.wide ? 2048 : 2880); s.replay(this.now); const blob = await new Promise<Blob | null>(yes => s.picture().toBlob(yes, 'image/png')); if (!blob) throw new Error('The map couldn’t be made into a picture.');
-    const png = kept(new Uint8Array(await blob.arrayBuffer()), tidy(this.now)); this.done({ data: png.slice().buffer as ArrayBuffer, wide: this.now.wide }); this.sure = true;
+    const png = kept(new Uint8Array(await blob.arrayBuffer()), tidy(this.now)); this.done({ data: png.slice().buffer, wide: this.now.wide }); this.sure = true;
   }
   close(): void { if (this.touched && !this.sure && this.now.strokes.length) { this.sure = true; this.tellOf('The map isn’t saved. Close it once more to throw it away.'); return; } this.ball?.stop(); window.clearTimeout(this.late); window.cancelAnimationFrame(this.due); super.close(); }
 }
