@@ -23,6 +23,8 @@ It's a hobby project, made in my spare time, so you may find a rough edge here a
 
 Know someone who'd like it? Send them to [worldkeepapp.com](https://worldkeepapp.com).
 
+Worldkeep is free. If you'd like to say thanks, you can [buy me a coffee on Ko-fi](https://ko-fi.com/timothydowns).
+
 ### What you can do
 
 - **World.** Put your places on a globe or a flat map. Upload a map or draw one, then add pins, roads, rivers, moons and even other worlds.
