@@ -11,6 +11,10 @@ Build your fantasy world in Obsidian, and see it come alive. Worldkeep turns you
 
 Everything you make is an ordinary note in your own vault. If you ever stop using Worldkeep, your world is still there to read.
 
+<p align="center">
+  <img src="pictures/globe.gif" alt="A world as a globe in Worldkeep. Day and night sweep across it and its moon goes round while the days tick by." width="720">
+</p>
+
 ### Why I made it
 
 Hi, I'm Timothy. I'm a hobbyist developer and I love D&D. I built Worldkeep just for me, to keep track of my own world. Then I thought other people might like it too, so here it is.
@@ -28,6 +32,10 @@ It's a hobby project, made in my spare time, so you may find a rough edge here a
 - **Beasts and goals.** Make stat blocks and tokens for your monsters.
 
 Don't need all of it? Turn off what you don't use in the settings. Your notes stay as they are.
+
+<p align="center">
+  <img src="pictures/travels.gif" alt="Characters travelling across a map in Worldkeep, leaving coloured trails, as the days play on the timeline." width="720">
+</p>
 
 ### Install it
 
