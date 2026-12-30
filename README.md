@@ -21,6 +21,8 @@ Hi, I'm Timothy. I'm a hobbyist developer and I love D&D. I built Worldkeep just
 
 It's a hobby project, made in my spare time, so you may find a rough edge here and there. If you do, tell me. I'd love to hear what you build with it.
 
+Know someone who'd like it? Send them to [worldkeepapp.com](https://worldkeepapp.com).
+
 ### What you can do
 
 - **World.** Put your places on a globe or a flat map. Upload a map or draw one, then add pins, roads, rivers, moons and even other worlds.
