@@ -12,6 +12,8 @@ Everything you make is an ordinary note in your own vault. If you ever stop usin
   <img src="pictures/globe.gif" alt="A world as a globe in Worldkeep. Day and night sweep across it and its moon goes round while the days tick by." width="720">
 </p>
 
+**Want to see it in action?** Come and watch [Worldkeep on YouTube](https://www.youtube.com/@Worldkeepapp), where I show how it works and how to build a world of your own.
+
 ### Why I made it
 
 Hi, I'm Timothy. I'm a hobbyist developer and I love D&D. I built Worldkeep just for me, to keep track of my own world. Then I thought other people might like it too, so here it is.
